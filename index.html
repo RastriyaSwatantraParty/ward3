@@ -462,29 +462,57 @@
     .notice-loop-wrap {
       flex: 1;
       min-width: 0;
-      min-height: 24px;
+      min-height: 42px;
       display: flex;
       align-items: center;
+      overflow: hidden;
     }
 
     .notice-loop-text {
       font-size: 13.5px;
       font-weight: 600;
       color: var(--text-main);
-      line-height: 1.4;
+      line-height: 1.5;
+      max-height: 3.1em;
       width: 100%;
-      opacity: 1;
-      transform: translateY(0);
-      transition: opacity 0.4s ease, transform 0.4s ease;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
       overflow: hidden;
     }
 
-    .notice-loop-text.fade-out {
+    .notice-word {
+      display: inline-block;
       opacity: 0;
-      transform: translateY(-6px);
+      transform: translateX(34px);
+      margin-right: 4px;
+      will-change: transform, opacity;
+      animation: wordSlideFromRight 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .notice-word.exit-word {
+      opacity: 1;
+      transform: translateX(0);
+      animation: wordSlideOutLeft 0.32s cubic-bezier(0.55, 0.06, 0.68, 0.19) forwards;
+    }
+
+    @keyframes wordSlideFromRight {
+      0% {
+        opacity: 0;
+        transform: translateX(34px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes wordSlideOutLeft {
+      0% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(-34px);
+      }
     }
 
     .notice-more-icon {
@@ -2251,6 +2279,7 @@
       homeLoopIndex: 0,
       homeLoopPaused: false,
       homeLoopTimer: null,
+      homeLoopRunId: 0,
       noticesCache: [],
       feedbackType: "गुनासो",
       lastLetterPlain: "",
@@ -2524,29 +2553,143 @@
         .filter(Boolean);
     }
 
+    /* Pixel-accurate measurement: fits the maximum number of words that cleanly fit in 2 lines */
+    function getFeasibleNoticeWords(text, wrapEl, textEl) {
+      var words = String(text || "").trim().split(/\s+/).filter(Boolean);
+      if (!words.length) return [];
+
+      var fallbackWidth = Math.max(170, Math.min(window.innerWidth || 360, 520) - 148);
+      var targetWidth = (wrapEl && wrapEl.clientWidth > 60) ? wrapEl.clientWidth : fallbackWidth;
+
+      var probe = document.createElement("div");
+      probe.style.position = "fixed";
+      probe.style.top = "-9999px";
+      probe.style.left = "-9999px";
+      probe.style.visibility = "hidden";
+      probe.style.pointerEvents = "none";
+      probe.style.width = targetWidth + "px";
+      probe.style.fontFamily = "'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+      probe.style.fontSize = "13.5px";
+      probe.style.fontWeight = "600";
+      probe.style.lineHeight = "1.5";
+      probe.style.boxSizing = "border-box";
+
+      if (textEl && window.getComputedStyle) {
+        var cs = window.getComputedStyle(textEl);
+        if (cs.fontSize) probe.style.fontSize = cs.fontSize;
+        if (cs.fontWeight) probe.style.fontWeight = cs.fontWeight;
+        if (cs.lineHeight && cs.lineHeight !== "normal") probe.style.lineHeight = cs.lineHeight;
+      }
+
+      document.body.appendChild(probe);
+
+      function buildProbeHtml(wordArr) {
+        var out = "";
+        for (var j = 0; j < wordArr.length; j++) {
+          out += '<span style="display:inline-block;margin-right:4px;">' + escapeHtml(wordArr[j]) + '</span>';
+        }
+        return out;
+      }
+
+      // Measure exact height of a single rendered line for Devanagari script
+      probe.innerHTML = buildProbeHtml(["सूचना"]);
+      var oneLineHeight = probe.offsetHeight || 21;
+      var maxTwoLinesHeight = Math.ceil(oneLineHeight * 2 + 4);
+
+      // 1. Check if the entire notice already fits cleanly inside 2 lines
+      probe.innerHTML = buildProbeHtml(words);
+      if (probe.offsetHeight <= maxTwoLinesHeight) {
+        document.body.removeChild(probe);
+        return words;
+      }
+
+      // 2. Pack in the maximum number of words (+ "...") that fits within 2 lines
+      var bestFit = [];
+      for (var i = 0; i < words.length; i++) {
+        var candidate = words.slice(0, i + 1);
+        candidate[candidate.length - 1] = candidate[candidate.length - 1] + "...";
+        probe.innerHTML = buildProbeHtml(candidate);
+        if (probe.offsetHeight <= maxTwoLinesHeight) {
+          bestFit = candidate;
+        } else {
+          break;
+        }
+      }
+
+      document.body.removeChild(probe);
+
+      if (!bestFit.length) {
+        return [words[0] + (words.length > 1 ? "..." : "")];
+      }
+      return bestFit;
+    }
+
     function startHomeLoopTicker() {
       var textEl = document.getElementById("home-notice-text");
-      if (state.homeLoopTimer) clearInterval(state.homeLoopTimer);
+      var wrapEl = textEl ? textEl.parentElement : null;
+      if (!textEl) return;
+
+      if (state.homeLoopTimer) {
+        clearTimeout(state.homeLoopTimer);
+        state.homeLoopTimer = null;
+      }
+      state.homeLoopRunId = (state.homeLoopRunId || 0) + 1;
+      var runId = state.homeLoopRunId;
 
       if (!state.homeLoopItems.length) {
         state.homeLoopItems = ["दशरथचन्द नगरपालिका वडा नं. ०३ (दुर्गाभवानी) डिजिटल पोर्टलमा स्वागत छ।"];
       }
 
       state.homeLoopIndex = 0;
-      textEl.textContent = state.homeLoopItems[0];
-      textEl.classList.remove("fade-out");
 
-      if (state.homeLoopItems.length <= 1) return;
+      function playCurrentNotice() {
+        if (runId !== state.homeLoopRunId) return;
 
-      state.homeLoopTimer = setInterval(function () {
-        if (state.homeLoopPaused) return;
-        textEl.classList.add("fade-out");
-        setTimeout(function () {
-          state.homeLoopIndex = (state.homeLoopIndex + 1) % state.homeLoopItems.length;
-          textEl.textContent = state.homeLoopItems[state.homeLoopIndex];
-          textEl.classList.remove("fade-out");
-        }, 420);
-      }, 4500);
+        var fullNotice = state.homeLoopItems[state.homeLoopIndex] || "";
+        var words = getFeasibleNoticeWords(fullNotice, wrapEl, textEl);
+        var enterDelayMs = 115;
+        var enterAnimMs = 380;
+        var exitDelayMs = 60;
+        var exitAnimMs = 320;
+
+        textEl.innerHTML = "";
+        void textEl.offsetWidth;
+
+        var html = "";
+        for (var i = 0; i < words.length; i++) {
+          html += '<span class="notice-word" style="animation-delay:' + (i * enterDelayMs) + 'ms;">' + escapeHtml(words[i]) + '</span>';
+        }
+        textEl.innerHTML = html;
+
+        var entranceDoneMs = words.length > 0 ? ((words.length - 1) * enterDelayMs + enterAnimMs) : 0;
+
+        // Stay clearly readable for 5 seconds once all fitting words have arrived
+        state.homeLoopTimer = setTimeout(function waitHold() {
+          if (runId !== state.homeLoopRunId) return;
+          if (state.homeLoopPaused) {
+            state.homeLoopTimer = setTimeout(waitHold, 300);
+            return;
+          }
+
+          // Smoothly glide words out to the left word-by-word for a continuous river effect
+          var wordEls = textEl.querySelectorAll(".notice-word");
+          for (var j = 0; j < wordEls.length; j++) {
+            wordEls[j].style.animationDelay = (j * exitDelayMs) + "ms";
+            wordEls[j].classList.add("exit-word");
+          }
+
+          var exitDoneMs = wordEls.length > 0 ? ((wordEls.length - 1) * exitDelayMs + exitAnimMs) : 250;
+
+          // Immediately start gliding the next notice in from the right with zero dead pause
+          state.homeLoopTimer = setTimeout(function () {
+            if (runId !== state.homeLoopRunId) return;
+            state.homeLoopIndex = (state.homeLoopIndex + 1) % state.homeLoopItems.length;
+            playCurrentNotice();
+          }, exitDoneMs);
+        }, entranceDoneMs + 5000);
+      }
+
+      playCurrentNotice();
     }
 
     function loadHomeLoopFromSheet4() {
@@ -2571,9 +2714,10 @@
           var raw = (data && (data.loopText || data.text || data.data)) ? (data.loopText || data.text || data.data) : "";
           var items = parseLoopText(raw);
           if (items.length) {
+            var changed = items.join("|") !== state.homeLoopItems.join("|");
             state.homeLoopItems = items;
             try { localStorage.setItem("ward03_loop_a1", raw); } catch (e) {}
-            startHomeLoopTicker();
+            if (changed) startHomeLoopTicker();
           }
         })
         .catch(function () {});
@@ -3521,6 +3665,20 @@
       startHomeLoopTicker();
       loadHomeLoopFromSheet4();
       initUniversalPWA();
+
+      // Recalculate exact maximum fitting words once Devanagari web font finishes loading or screen rotates
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () {
+          startHomeLoopTicker();
+        });
+      }
+      var resizeDebounce = null;
+      window.addEventListener("resize", function () {
+        clearTimeout(resizeDebounce);
+        resizeDebounce = setTimeout(function () {
+          startHomeLoopTicker();
+        }, 350);
+      });
     });
   </script>
 </body>
