@@ -1,0 +1,3342 @@
+
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>दशरथचन्द नगरपालिका, वडा नं. ०३ - आधुनिक दुर्गाभवानी</title>
+  <meta name="description" content="दशरथचन्द नगरपालिका, वडा नं. ०३ (दुर्गाभवानी), बैतडीको आधिकारिक डिजिटल नागरिक सेवा पोर्टल।" />
+
+  <!-- Universal Mobile PWA Meta Tags (Works on Older & Newer Android + iOS) -->
+  <meta name="theme-color" content="#e6ebf2" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="दुर्गाभवानी ०३" />
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="apple-touch-icon" href="logo.jpg" />
+  <link id="dynamic-manifest" rel="manifest" href="" />
+
+  <!-- Clean Devanagari Typography with Fast System Fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS: NEUMORPHIC + SUBTLE NEON CIVIC ACCENTS (MOBILE-FIRST)
+       ========================================================================== */
+    :root {
+      --bg-base: #e6ebf2;
+      --bg-card: #ebf0f6;
+      --shadow-dark: #c4cdd9;
+      --shadow-light: #ffffff;
+
+      /* Tactile Neumorphic Shadows */
+      --neu-out: 6px 6px 13px var(--shadow-dark), -6px -6px 13px var(--shadow-light);
+      --neu-out-sm: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
+      --neu-in: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
+      --neu-in-sm: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+
+      /* High-Contrast Civic & Subtle Neon Accent Palette */
+      --text-main: #111827;
+      --text-muted: #475569;
+      --accent-blue: #2563eb;
+      --accent-blue-glow: rgba(37, 99, 235, 0.28);
+      --accent-cyan: #0891b2;
+      --accent-emerald: #059669;
+      --accent-emerald-glow: rgba(5, 150, 105, 0.28);
+      --accent-crimson: #dc2626;
+      --accent-crimson-glow: rgba(220, 38, 38, 0.25);
+      --accent-amber: #b45309;
+      --whatsapp: #16a34a;
+
+      --radius-lg: 20px;
+      --radius-md: 15px;
+      --radius-sm: 11px;
+      --radius-pill: 999px;
+    }
+
+    /* Reset & Strict Zero-Horizontal-Scroll Guarantee */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Main Mobile App Shell */
+    .app-shell {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 12px 14px 36px 14px;
+      position: relative;
+    }
+
+    /* Screen Switching */
+    .screen {
+      display: none;
+      width: 100%;
+      animation: fadeSlideIn 0.22s ease-out;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Core Neumorphic Utility Classes */
+    .neu-card {
+      background: var(--bg-base);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--neu-out);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+    }
+
+    .neu-inset {
+      background: var(--bg-base);
+      border-radius: var(--radius-md);
+      box-shadow: var(--neu-in);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .neu-btn {
+      background: var(--bg-base);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: var(--radius-md);
+      box-shadow: var(--neu-out-sm);
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, color 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+    }
+
+    .neu-btn:active {
+      box-shadow: var(--neu-in-sm);
+      transform: scale(0.985);
+    }
+
+    .neu-btn-primary {
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 5px 5px 12px var(--shadow-dark), -4px -4px 10px var(--shadow-light), 0 0 14px var(--accent-blue-glow);
+    }
+
+    .neu-btn-primary:active {
+      box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.25);
+      transform: scale(0.985);
+    }
+
+    .neu-btn-emerald {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 5px 5px 12px var(--shadow-dark), -4px -4px 10px var(--shadow-light), 0 0 14px var(--accent-emerald-glow);
+    }
+
+    .neu-btn-whatsapp {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 6px 6px 14px var(--shadow-dark), -5px -5px 12px var(--shadow-light), 0 0 16px rgba(22, 163, 74, 0.35);
+    }
+
+    /* ==========================================================================
+       HOME SCREEN: HEADER, HERO BANNER, LOOPING NOTICE BAR & BUTTON GRID
+       ========================================================================== */
+    .top-header {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .slogan-box {
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: 0.01em;
+    }
+
+    .slogan-left {
+      text-align: left;
+      color: var(--accent-blue);
+    }
+
+    .slogan-right {
+      text-align: right;
+      color: var(--accent-cyan);
+    }
+
+    .logo-ring {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      padding: 4px;
+      background: var(--bg-base);
+      box-shadow: var(--neu-out-sm), 0 0 12px var(--accent-blue-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .logo-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1d4ed8, #0891b2);
+      color: #fff;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    /* Hero 16:9 Profile Banner */
+    .hero-frame {
+      padding: 6px;
+      margin-bottom: 14px;
+      border-radius: 22px;
+    }
+
+    .hero-ratio {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%; /* Classic 16:9 ratio safe on older Androids */
+      border-radius: 17px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #0e7490 100%);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+    }
+
+    .hero-ratio img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(9, 14, 28, 0.9) 0%,
+        rgba(9, 14, 28, 0.48) 50%,
+        rgba(9, 14, 28, 0.14) 100%
+      );
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: center;
+      padding: 12px 10px;
+      color: #ffffff;
+    }
+
+    .hero-muni {
+      font-size: 16px;
+      font-weight: 800;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+      line-height: 1.25;
+    }
+
+    .hero-ward-pill {
+      display: inline-block;
+      margin: 4px 0 3px 0;
+      padding: 2px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(37, 99, 235, 0.85);
+      border: 1px solid rgba(147, 197, 253, 0.75);
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.55);
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .hero-place {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Looping Notice Ticker (Sheet4!A1) */
+    .notice-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      position: relative;
+      border-left: 4px solid var(--accent-crimson);
+    }
+
+    .notice-badge {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 0 10px var(--accent-crimson-glow);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ffffff;
+      animation: pulseGlow 1.4s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.72); }
+    }
+
+    .notice-loop-wrap {
+      flex: 1;
+      min-width: 0;
+      min-height: 24px;
+      display: flex;
+      align-items: center;
+    }
+
+    .notice-loop-text {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.4;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      word-break: break-word;
+    }
+
+    .notice-loop-text.fade-out {
+      opacity: 0;
+      transform: translateY(-5px);
+    }
+
+    .notice-tap-hint {
+      flex-shrink: 0;
+      font-size: 16px;
+      color: var(--accent-blue);
+      font-weight: 700;
+    }
+
+    /* Compact Utility Row: Search + Install App */
+    .home-tools {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .search-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 12px;
+    }
+
+    .search-box input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .search-box input::placeholder {
+      color: #64748b;
+    }
+
+    .install-mini-btn {
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--accent-blue);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Primary Button 1 (Full Width Highlight) */
+    .btn-primary-hero {
+      width: 100%;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .btn-primary-hero-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-icon-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary-hero-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+
+    .btn-primary-hero-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9);
+      margin-top: 2px;
+    }
+
+    /* 2-Column Scrollable Neumorphic Home Grid */
+    .home-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .grid-tile {
+      position: relative;
+      padding: 14px 10px 13px 10px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 104px;
+      gap: 7px;
+      background: var(--bg-base);
+      box-shadow: var(--neu-out);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .grid-tile:active {
+      box-shadow: var(--neu-in);
+      transform: scale(0.975);
+    }
+
+    .grid-tile.tile-live {
+      border: 1px solid rgba(37, 99, 235, 0.25);
+      box-shadow: var(--neu-out), 0 0 12px rgba(37, 99, 235, 0.12);
+    }
+
+    .tile-num {
+      position: absolute;
+      top: 8px;
+      left: 9px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #64748b;
+      background: var(--bg-base);
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--neu-in-sm);
+    }
+
+    .tile-status-dot {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .dot-live {
+      background: #10b981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.85);
+    }
+
+    .dot-soon {
+      background: #cbd5e1;
+    }
+
+    .tile-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: var(--neu-in-sm);
+      background: var(--bg-base);
+      margin-top: 6px;
+    }
+
+    .grid-tile.tile-live .tile-icon {
+      box-shadow: var(--neu-out-sm), inset 0 0 0 1px rgba(37, 99, 235, 0.15);
+    }
+
+    .tile-label {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    /* Bottom WhatsApp Full-Width CTA */
+    .whatsapp-cta {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: var(--radius-lg);
+      font-size: 15.5px;
+      margin-bottom: 14px;
+    }
+
+    .app-footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-top: 4px;
+    }
+
+    /* ==========================================================================
+       STICKY SUB-PAGE TOP BAR & SHARED COMPONENTS
+       ========================================================================== */
+    .sub-topbar {
+      position: sticky;
+      top: 8px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      margin-bottom: 14px;
+      background: rgba(230, 235, 242, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .back-chip {
+      padding: 7px 12px;
+      font-size: 13px;
+      color: var(--accent-blue);
+      flex-shrink: 0;
+    }
+
+    .sub-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+      flex: 1;
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    .bottom-back-wrap {
+      margin-top: 18px;
+    }
+
+    .bottom-back-btn {
+      width: 100%;
+      padding: 13px;
+      font-size: 15px;
+      color: var(--accent-blue);
+    }
+
+    /* ==========================================================================
+       BUTTON 1: NAGARIK WADAPATRA (LIST + FILTER + 8-SECTION DETAIL VIEW)
+       ========================================================================== */
+    .filter-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .filter-btn {
+      padding: 10px 13px;
+      font-size: 13.5px;
+      color: var(--accent-blue);
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .active-cat-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 13px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      border-left: 4px solid var(--accent-blue);
+    }
+
+    .service-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .service-item {
+      width: 100%;
+      padding: 12px 13px;
+      text-align: left;
+      justify-content: flex-start;
+      align-items: flex-start;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 14.5px;
+      line-height: 1.45;
+    }
+
+    .service-sn {
+      flex-shrink: 0;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--bg-base);
+      box-shadow: var(--neu-in-sm);
+      color: var(--accent-blue);
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .service-name {
+      flex: 1;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .service-arrow {
+      flex-shrink: 0;
+      color: var(--accent-blue);
+      font-size: 16px;
+      margin-top: 2px;
+    }
+
+    /* Wadapatra 8-Section Detail Cards */
+    .detail-section {
+      padding: 14px;
+      margin-bottom: 13px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .sec-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent-blue);
+      line-height: 1.35;
+    }
+
+    .pill-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      flex-shrink: 0;
+    }
+
+    .pill-req {
+      background: rgba(220, 38, 38, 0.12);
+      color: var(--accent-crimson);
+    }
+
+    .pill-opt {
+      background: rgba(8, 145, 178, 0.12);
+      color: var(--accent-cyan);
+    }
+
+    .pill-progress {
+      background: rgba(5, 150, 105, 0.13);
+      color: var(--accent-emerald);
+    }
+
+    /* Interactive Checklist Items */
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-base);
+      box-shadow: var(--neu-in-sm);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .check-row.checked {
+      background: rgba(16, 185, 129, 0.08);
+      box-shadow: inset 2px 2px 5px rgba(5, 150, 105, 0.18), inset -2px -2px 5px #ffffff;
+    }
+
+    .check-box-ui {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      background: var(--bg-base);
+      box-shadow: var(--neu-out-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .check-row.checked .check-box-ui {
+      background: var(--accent-emerald);
+      box-shadow: 0 0 8px var(--accent-emerald-glow);
+    }
+
+    .check-text {
+      flex: 1;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .check-row.checked .check-text {
+      color: #065f46;
+      text-decoration: line-through;
+      opacity: 0.85;
+    }
+
+    /* Side-by-Side Time & Fee Highlight Cards */
+    .dual-highlight {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+      margin-bottom: 13px;
+    }
+
+    .highlight-card {
+      padding: 12px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .highlight-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .highlight-card.fee-card .highlight-label {
+      color: var(--accent-emerald);
+    }
+
+    .highlight-val {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    /* Vertical Step Timeline */
+    .step-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      position: relative;
+      padding-left: 6px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .step-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #2563eb, #0891b2);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 8px var(--accent-blue-glow);
+      margin-top: 1px;
+    }
+
+    .step-body {
+      flex: 1;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    /* Amber Special Note Box */
+    .note-box {
+      padding: 13px 14px;
+      margin-bottom: 13px;
+      border-left: 4px solid #d97706;
+      background: linear-gradient(135deg, #eef0ec, #f4efe4);
+    }
+
+    .note-box .sec-title {
+      color: var(--accent-amber);
+    }
+
+    /* Official Letter Paper Box (Section 8) */
+    .letter-paper {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 16px 14px;
+      box-shadow: inset 0 0 0 1px #cbd5e1, 4px 4px 10px var(--shadow-dark);
+      color: #111827;
+      font-size: 14px;
+      line-height: 1.75;
+      word-wrap: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    .letter-date {
+      text-align: right;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .letter-subject {
+      text-align: center;
+      font-weight: 800;
+      margin: 12px 0;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .letter-para {
+      margin: 0 0 8px 0;
+    }
+
+    .letter-sign {
+      margin-top: 14px;
+      margin-left: auto;
+      width: fit-content;
+      max-width: 100%;
+      text-align: left;
+      padding-top: 6px;
+    }
+
+    .letter-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .letter-actions .neu-btn {
+      padding: 11px 10px;
+      font-size: 13px;
+    }
+
+    /* ==========================================================================
+       BUTTON 2: ABOUT US (HAMRO BAREMA) + MAP CARD
+       ========================================================================== */
+    .about-main-title {
+      font-size: 18.5px;
+      font-weight: 800;
+      color: var(--accent-blue);
+      text-align: center;
+      margin: 0 0 14px 0;
+      line-height: 1.35;
+    }
+
+    .about-card {
+      padding: 14px;
+      margin-bottom: 13px;
+      border-top: 3px solid var(--accent-cyan);
+    }
+
+    .about-sub-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent-blue);
+      margin: 0 0 10px 0;
+      line-height: 1.35;
+    }
+
+    .about-bullet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .about-bullet-item {
+      font-size: 15px;
+      line-height: 1.72;
+      color: #111827;
+      padding-left: 14px;
+      position: relative;
+      word-break: break-word;
+    }
+
+    .about-bullet-item::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent-cyan);
+      font-weight: 900;
+      font-size: 17px;
+    }
+
+    .about-key {
+      color: #0f4c81;
+      font-weight: 800;
+    }
+
+    .about-para {
+      font-size: 15px;
+      line-height: 1.75;
+      color: #111827;
+      margin: 0 0 9px 0;
+      word-break: break-word;
+    }
+
+    .map-card {
+      padding: 16px 14px;
+      margin-top: 14px;
+      text-align: center;
+      border-top: 3px solid var(--accent-emerald);
+    }
+
+    .map-card-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--accent-emerald);
+      margin-bottom: 4px;
+    }
+
+    .map-card-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .map-btn-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .map-btn-row .neu-btn {
+      padding: 11px 8px;
+      font-size: 13px;
+    }
+
+    /* ==========================================================================
+       BUTTON 3: NOTICE BOARD (SHEET 1)
+       ========================================================================== */
+    .notice-card-row {
+      width: 100%;
+      padding: 13px;
+      margin-bottom: 11px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .notice-card-row:active {
+      box-shadow: var(--neu-in);
+      transform: scale(0.99);
+    }
+
+    .notice-card-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .notice-meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .badge-new {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+    }
+
+    .badge-urgent {
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+    }
+
+    .badge-date {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .notice-row-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .view-pill {
+      flex-shrink: 0;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--accent-blue);
+      background: var(--bg-base);
+      box-shadow: var(--neu-out-sm);
+    }
+
+    /* ==========================================================================
+       BUTTON 4: LOKSEWA TAYARI
+       ========================================================================== */
+    .loksewa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .loksewa-btn {
+      width: 100%;
+      padding: 15px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      gap: 10px;
+    }
+
+    .loksewa-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .loksewa-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      box-shadow: var(--neu-in-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .loksewa-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .status-pill-live {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(5, 150, 105, 0.14);
+      color: var(--accent-emerald);
+      white-space: nowrap;
+    }
+
+    .status-pill-soon {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(100, 116, 139, 0.14);
+      color: #475569;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       BUTTON 5 (ONLINE APPLICATION) & BUTTON 18 (GUNASO / SUJHAV) FORMS
+       ========================================================================== */
+    .form-card {
+      padding: 16px 14px;
+    }
+
+    .form-hint {
+      font-size: 12.5px;
+      color: var(--accent-blue);
+      font-weight: 600;
+      margin-bottom: 12px;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--neu-in-sm);
+    }
+
+    .letter-form-date {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .neu-input, .neu-select, .neu-textarea {
+      width: 100%;
+      background: var(--bg-base);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--neu-in-sm);
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--text-main);
+      outline: none;
+      transition: box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .neu-input:focus, .neu-select:focus, .neu-textarea:focus {
+      border-color: var(--accent-blue);
+      box-shadow: var(--neu-in-sm), 0 0 0 2px rgba(37, 99, 235, 0.18);
+    }
+
+    .inline-select {
+      width: auto;
+      padding: 6px 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .fixed-letter-block {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--accent-blue);
+      margin-bottom: 5px;
+    }
+
+    .neu-textarea {
+      min-height: 155px;
+      resize: vertical;
+      line-height: 1.65;
+    }
+
+    .char-count {
+      text-align: right;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Button 18 Toggle Switch (गुनासो / सुझाव) */
+    .choice-toggle {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+      margin-bottom: 14px;
+    }
+
+    .choice-btn {
+      padding: 12px 10px;
+      font-size: 15px;
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+    }
+
+    .choice-btn.selected {
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      color: #ffffff;
+      box-shadow: 4px 4px 10px var(--shadow-dark), -3px -3px 8px var(--shadow-light), 0 0 12px var(--accent-blue-glow);
+    }
+
+    .privacy-note {
+      font-size: 12.5px;
+      color: var(--accent-emerald);
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .submit-btn-full {
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      margin-top: 6px;
+    }
+
+    .submit-btn-full:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Success Receipt Card */
+    .receipt-card {
+      padding: 18px 15px;
+      text-align: center;
+      border-top: 4px solid var(--accent-emerald);
+    }
+
+    .receipt-icon {
+      font-size: 38px;
+      margin-bottom: 6px;
+    }
+
+    .receipt-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--accent-emerald);
+      margin-bottom: 6px;
+    }
+
+    .receipt-code {
+      display: inline-block;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent-blue);
+      box-shadow: var(--neu-in-sm);
+      margin: 8px 0 12px 0;
+    }
+
+    /* ==========================================================================
+       CUSTOM MODALS, FILTER SHEET & TOAST (ZERO alert() / confirm())
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      max-height: 84vh;
+      overflow-y: auto;
+      padding: 18px 15px;
+      animation: fadeSlideIn 0.2s ease-out;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent-blue);
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 17px;
+      color: var(--accent-crimson);
+    }
+
+    .cat-option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .cat-option-btn {
+      width: 100%;
+      padding: 12px 13px;
+      justify-content: space-between;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    .cat-option-btn.active-cat {
+      color: #ffffff;
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+    }
+
+    .toast-bar {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      z-index: 200;
+      background: #1e293b;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      transition: transform 0.26s ease, opacity 0.26s ease;
+      max-width: 92vw;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .toast-bar.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Loading & Empty States */
+    .state-box {
+      padding: 26px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .spinner {
+      width: 30px;
+      height: 30px;
+      margin: 0 auto 10px auto;
+      border: 3px solid rgba(37, 99, 235, 0.2);
+      border-top-color: var(--accent-blue);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Clean Print Stylesheet for Wadapatra Application Letters */
+    @media print {
+      body * { visibility: hidden; }
+      #print-letter-area, #print-letter-area * { visibility: visible; }
+      #print-letter-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 12px !important;
+        font-size: 13pt !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ========================================================================
+         SCREEN 0: HOME PAGE
+         ======================================================================== -->
+    <section id="screen-home" class="screen active">
+      <!-- Top 3-Column Identity Header -->
+      <header class="neu-card top-header">
+        <div class="slogan-box slogan-left">जनविश्वास<br />र सेवा</div>
+        <div class="logo-ring">
+          <img
+            src="logo.jpg"
+            alt="वडा लोगो"
+            onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';"
+          />
+          <div id="logo-fallback" class="logo-fallback">०३</div>
+        </div>
+        <div class="slogan-box slogan-right">आधुनिक<br />दुर्गाभवानी</div>
+      </header>
+
+      <!-- Hero 16:9 Ward Photo Banner (profile.jpg) -->
+      <div class="neu-card hero-frame">
+        <div class="hero-ratio">
+          <img
+            src="profile.jpg"
+            alt="दशरथचन्द नगरपालिका वडा नं. ०३ दुर्गाभवानी"
+            onerror="this.style.display='none';"
+          />
+          <div class="hero-overlay">
+            <div class="hero-muni">दशरथचन्द नगरपालिका</div>
+            <div class="hero-ward-pill">वडा नं. ०३</div>
+            <div class="hero-place">दुर्गाभवानी - बैतडी</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Looping Notice Ticker (Sheet4!A1) -->
+      <div
+        id="home-notice-bar"
+        class="neu-card notice-bar"
+        role="button"
+        tabindex="0"
+        aria-label="सूचना हेर्नुहोस्"
+      >
+        <span class="notice-badge"><span class="pulse-dot"></span>सूचना</span>
+        <div class="notice-loop-wrap">
+          <div id="home-notice-text" class="notice-loop-text">
+            दशरथचन्द नगरपालिका वडा नं. ०३ (दुर्गाभवानी) डिजिटल पोर्टलमा स्वागत छ।
+          </div>
+        </div>
+        <span class="notice-tap-hint">›</span>
+      </div>
+
+      <!-- Compact Instant Home Search + Universal Install Button -->
+      <div class="home-tools">
+        <div class="neu-inset search-box">
+          <span>🔍</span>
+          <input
+            id="home-search-input"
+            type="text"
+            placeholder="बटन वा सेवा खोज्नुहोस्..."
+            autocomplete="off"
+          />
+        </div>
+        <button id="btn-install-app" type="button" class="neu-btn install-mini-btn">
+          📲 Install
+        </button>
+      </div>
+
+      <!-- Button 1: Full-Width Featured Citizen Charter -->
+      <button
+        id="home-btn-1"
+        type="button"
+        class="neu-btn neu-btn-primary btn-primary-hero"
+        onclick="openWadapatra()"
+      >
+        <div class="btn-primary-hero-left">
+          <div class="hero-icon-badge">📜</div>
+          <div>
+            <div class="btn-primary-hero-title">१. नागरिक वडापत्र</div>
+            <div class="btn-primary-hero-sub">७६ वडा सेवा, कागजात, शुल्क र निवेदन ढाँचा</div>
+          </div>
+        </div>
+        <span style="font-size: 20px;">›</span>
+      </button>
+
+      <!-- Buttons 2 to 25: 2-Column Scrollable Neumorphic Grid -->
+      <div id="home-grid" class="home-grid"></div>
+
+      <!-- Bottom Full-Width WhatsApp Group Button -->
+      <a
+        id="whatsapp-btn"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="neu-btn neu-btn-whatsapp whatsapp-cta"
+      >
+        <span>💬</span>
+        <span>Join वडा WhatsApp Group</span>
+      </a>
+
+      <footer class="app-footer">
+        आधुनिक दुर्गाभवानी • दशरथचन्द न.पा. वडा नं. ०३, बैतडी
+      </footer>
+    </section>
+
+    <!-- ========================================================================
+         SCREEN 1A: BUTTON 1 — NAGARIK WADAPATRA (LIST & FILTER)
+         ======================================================================== -->
+    <section id="screen-wadapatra" class="screen">
+      <div class="neu-card sub-topbar">
+        <button type="button" class="neu-btn back-chip" onclick="goBack()">← फर्कनुहोस्</button>
+        <div class="sub-title">नागरिक वडापत्र</div>
+      </div>
+
+      <div class="filter-toolbar">
+        <button type="button" class="neu-btn filter-btn" onclick="openWadapatraFilter()">
+          ☰ Filter ▼
+        </button>
+        <div class="neu-inset search-box">
+          <span>🔍</span>
+          <input
+            id="wadapatra-search"
+            type="text"
+            placeholder="७६ सेवामध्ये खोज्नुहोस्..."
+            autocomplete="off"
+          />
+        </div>
+      </div>
+
+      <div id="wadapatra-active-cat" class="neu-card active-cat-banner">
+        <span id="wadapatra-cat-label">सबै सेवा</span>
+        <span id="wadapatra-count-label">७६ सेवा</span>
+      </div>
+
+      <div id="wadapatra-list" class="service-list"></div>
+
+      <div class="bottom-back-wrap">
+        <button type="button" class="neu-btn bottom-back-btn" onclick="goBack()">← गृहपृष्ठमा फर्कनुहोस्</button>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SCREEN 1B: BUTTON 1 — SERVICE DETAIL (8-SECTION PARSER FOR data/N.json)
+         ======================================================================== -->
+    <section id="screen-wadapatra-detail" class="screen">
+      <div class="neu-card sub-topbar">
+        <button type="button" class="neu-btn back-chip" onclick="goBack()">← फर्कनुहोस्</button>
+        <div id="wadapatra-detail-title" class="sub-title">सेवा विवरण</div>
+      </div>
+
+      <div id="wadapatra-detail-body"></div>
+
+      <div class="bottom-back-wrap">
+        <button type="button" class="neu-btn bottom-back-btn" onclick="goBack()">← सेवा सूचीमा फर्कनुहोस्</button>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SCREEN 2: BUTTON 2 — HAMRO BAREMA (2/intro.json + GOOGLE MAPS)
+         ======================================================================== -->
+    <section id="screen-about" class="screen">
+      <div class="neu-card sub-topbar">
+        <button type="button" class="neu-btn back-chip" onclick="goBack()">← फर्कनुहोस्</button>
+        <div class="sub-title">हाम्रो बारेमा</div>
+      </div>
+
+      <div id="about-body"></div>
+
+      <div class="bottom-back-wrap">
+        <button type="button" class="neu-btn bottom-back-btn" onclick="goBack()">← गृहपृष्ठमा फर्कनुहोस्</button>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SCREEN 3A: BUTTON 3 — SUCHANA PATI / NOTICES (SHEET 1)
+         ======================================================================== -->
+    <section id="screen-notices" class="screen">
+      <div class="neu-card sub-topbar">
+        <button type="button" class="neu-btn back-chip" onclick="goBack()">← फर्कनुहोस्</button>
+        <div class="sub-title">सूचना पाटी / सूचनाहरू</div>
+        <button type="button" class="neu-btn back-chip" onclick="loadNotices(true)" title="ताजा गर्नुहोस्">↻</button>
+      </div>
+
+      <div id="notices-list-body"></div>
+
+      <div class="bottom-back-wrap">
+        <button type="button" class="neu-btn bottom-back-btn" onclick="goBack()">← गृहपृष्ठमा फर्कनुहोस्</button>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SCREEN 3B: BUTTON 3 — NOTICE READER DETAIL
+         ======================================================================== -->
+    <section id="screen-notice-detail" class="screen">
+      <div class="neu-card sub-topbar">
+        <button type="button" class="neu-btn back-chip" onclick="goBack()">← फर्कनुहोस्</button>
+        <div class="sub-title">सूचना विवरण</div>
+      </div>
+
+      <div id="notice-detail-body"></div>
+
+      <div class="bottom-back-wrap">
+        <button type="button" class="neu-btn bottom-back-btn" onclick="goBack()">← सबै सूचनामा फर्कनुहोस्</button>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SCREEN 4: BUTTON 4 — LOKSEWA TAYARI
+         ======================================================================== -->
+    <section id="screen-loksewa" class="screen">
+      <div class="neu-card sub-topbar">
+        <button type="button" class="neu-btn back-chip" onclick="goBack()">← फर्कनुहोस्</button>
+        <div class="sub-title">लोकसेवा तयारी</div>
+      </div>
+
+      <div class="neu-inset form-hint" style="margin-bottom: 14px;">
+        📚 आफ्नो लक्ष्य अनुसारको तयारी शाखा छान्नुहोस्। सक्रिय लिङ्क भएका प्रश्नोत्तरहरू नयाँ ट्याबमा खुल्नेछन्।
+      </div>
+
+      <div id="loksewa-list" class="loksewa-list"></div>
+
+      <div class="bottom-back-wrap">
+        <button type="button" class="neu-btn bottom-back-btn" onclick="goBack()">← गृहपृष्ठमा फर्कनुहोस्</button>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SCREEN 5: BUTTON 5 — ONLINE APPLICATION (SHEET 2)
+         ======================================================================== -->
+    <section id="screen-application" class="screen">
+      <div class="neu-card sub-topbar">
+        <button type="button" class="neu-btn back-chip" onclick="goBack()">← फर्कनुहोस्</button>
+        <div class="sub-title">अनलाइन निवेदन</div>
+      </div>
+
+      <div id="app-form-wrapper" class="neu-card form-card">
+        <div class="form-hint">
+          ✍️ नेपाली वा अङ्ग्रेजीमा स्पष्ट विवरण भरेर पठाउनुहोला। पठाइएको निवेदन सिधै वडा कार्यालयको डिजिटल दर्तामा सुरक्षित हुनेछ।
+        </div>
+
+        <form id="online-app-form" novalidate>
+          <!-- Date Selector: Year + Month (1-12) + Day (1-32) -->
+          <div class="letter-form-date">
+            <span>मिति:</span>
+            <select id="app-year" class="neu-select inline-select" aria-label="वर्ष">
+              <option value="२०८३" selected>२०८३</option>
+              <option value="२०८४">२०८४</option>
+              <option value="२०८५">२०८५</option>
+            </select>
+            <span>/</span>
+            <select id="app-month" class="neu-select inline-select" aria-label="महिना"></select>
+            <span>/</span>
+            <select id="app-day" class="neu-select inline-select" aria-label="गते"></select>
+          </div>
+
+          <!-- Official Fixed Header + Addressee Dropdown -->
+          <div class="fixed-letter-block">
+            <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 5px;">
+              <span>श्री</span>
+              <select id="app-addressee" class="neu-select inline-select" aria-label="सम्बोधन">
+                <option value="वडा अध्यक्ष">वडा अध्यक्ष</option>
+                <option value="वडा सचिव">वडा सचिव</option>
+              </select>
+              <span>ज्यू,</span>
+            </div>
+            दशरथचन्द नगरपालिका, वडा नं. ०३ (दुर्गाभवानी) को कार्यालय,<br />
+            बैतडी, सुदूरपश्चिम प्रदेश ।
+          </div>
+
+          <!-- Subject -->
+          <div class="field-group">
+            <label for="app-subject" class="field-label">विषय: *</label>
+            <input
+              id="app-subject"
+              type="text"
+              class="neu-input"
+              placeholder="उदाहरण: खानेपानी पाइप मर्मत गरिदिनुहुन बारे"
+              maxlength="180"
+              required
+            />
+          </div>
+
+          <!-- Fixed Salutation + Large Editable Body -->
+          <div class="fixed-letter-block" style="margin-bottom: 6px;">
+            महोदय,<br />
+            उपरोक्त सम्बन्धमा,
+          </div>
+
+          <div class="field-group">
+            <textarea
+              id="app-body"
+              class="neu-textarea"
+              placeholder="यहाँ आफ्नो सम्पूर्ण निवेदनको व्यहोरा स्पष्ट रूपमा लेख्नुहोस्..."
+              maxlength="5000"
+              required
+            ></textarea>
+            <div id="app-char-count" class="char-count">० / ५००० अक्षर</div>
+          </div>
+
+          <!-- Applicant Details -->
+          <div class="field-group">
+            <label for="app-name" class="field-label">निवेदकको नाम, थर: *</label>
+            <input
+              id="app-name"
+              type="text"
+              class="neu-input"
+              placeholder="आफ्नो पूरा नाम लेख्नुहोस्"
+              maxlength="100"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="app-tole" class="field-label">टोल / ठेगाना: *</label>
+            <input
+              id="app-tole"
+              type="text"
+              class="neu-input"
+              placeholder="उदाहरण: श्रीकेदार, दुर्गाभवानी-०३"
+              maxlength="100"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="app-phone" class="field-label">सम्पर्क फोन नं. (१० अङ्क): *</label>
+            <input
+              id="app-phone"
+              type="tel"
+              class="neu-input"
+              placeholder="98XXXXXXXX"
+              maxlength="15"
+              required
+            />
+          </div>
+
+          <button id="app-submit-btn" type="submit" class="neu-btn neu-btn-primary submit-btn-full">
+            📨 निवेदन पठाउनुहोस्
+          </button>
+        </form>
+      </div>
+
+      <!-- Registration Receipt (Shown After Submit) -->
+      <div id="app-receipt-wrapper" class="neu-card receipt-card" style="display: none;"></div>
+
+      <div class="bottom-back-wrap">
+        <button type="button" class="neu-btn bottom-back-btn" onclick="goBack()">← गृहपृष्ठमा फर्कनुहोस्</button>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SCREEN 18: BUTTON 18 — GUNASO TATHA SUJHAV (SHEET 3)
+         ======================================================================== -->
+    <section id="screen-feedback" class="screen">
+      <div class="neu-card sub-topbar">
+        <button type="button" class="neu-btn back-chip" onclick="goBack()">← फर्कनुहोस्</button>
+        <div class="sub-title">गुनासो तथा सुझाव</div>
+      </div>
+
+      <div id="fb-form-wrapper" class="neu-card form-card">
+        <div class="field-label" style="margin-bottom: 8px;">प्रकार छान्नुहोस्: *</div>
+        <div class="choice-toggle">
+          <button
+            id="fb-type-gunaso"
+            type="button"
+            class="neu-btn choice-btn selected"
+            onclick="selectFeedbackType('गुनासो')"
+          >
+            📢 गुनासो
+          </button>
+          <button
+            id="fb-type-sujhav"
+            type="button"
+            class="neu-btn choice-btn"
+            onclick="selectFeedbackType('सुझाव')"
+          >
+            💡 सुझाव
+          </button>
+        </div>
+
+        <form id="feedback-form" novalidate>
+          <div class="field-group">
+            <label for="fb-message" class="field-label">तपाईंको गुनासो वा सुझाव: *</label>
+            <textarea
+              id="fb-message"
+              class="neu-textarea"
+              placeholder="वडाको सेवा, विकास निर्माण वा अन्य कुनै समस्या/सुझाव यहाँ स्पष्ट लेख्नुहोस्..."
+              maxlength="3000"
+              required
+            ></textarea>
+            <div id="fb-char-count" class="char-count">० / ३००० अक्षर</div>
+          </div>
+
+          <div class="privacy-note">
+            <span>🔒</span>
+            <span>तपाईंको पहिचान पूर्णतः गोप्य राखिनेछ। (नाम र फोन ऐच्छिक छन्)</span>
+          </div>
+
+          <div class="field-group">
+            <label for="fb-name" class="field-label">तपाईंको नाम (ऐच्छिक — गोप्य राख्न खाली छाड्नुहोस्):</label>
+            <input
+              id="fb-name"
+              type="text"
+              class="neu-input"
+              placeholder="ऐच्छिक"
+              maxlength="100"
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="fb-phone" class="field-label">सम्पर्क फोन नं. (ऐच्छिक):</label>
+            <input
+              id="fb-phone"
+              type="tel"
+              class="neu-input"
+              placeholder="ऐच्छिक (98XXXXXXXX)"
+              maxlength="15"
+            />
+          </div>
+
+          <button id="fb-submit-btn" type="submit" class="neu-btn neu-btn-emerald submit-btn-full">
+            ✅ गुनासो / सुझाव पठाउनुहोस्
+          </button>
+        </form>
+      </div>
+
+      <!-- Feedback Receipt (Shown After Submit) -->
+      <div id="fb-receipt-wrapper" class="neu-card receipt-card" style="display: none;"></div>
+
+      <div class="bottom-back-wrap">
+        <button type="button" class="neu-btn bottom-back-btn" onclick="goBack()">← गृहपृष्ठमा फर्कनुहोस्</button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ==========================================================================
+       SHARED NEUMORPHIC MODAL BACKDROP (FILTER / POPUP / INSTALL GUIDE)
+       ========================================================================== -->
+  <div id="modal-backdrop" class="modal-backdrop" onclick="if(event.target === this) closeModal()">
+    <div class="neu-card modal-box">
+      <div class="modal-header">
+        <div id="modal-title" class="modal-title">सूचना</div>
+        <button type="button" class="neu-btn modal-close" onclick="closeModal()" aria-label="बन्द गर्नुहोस्">✕</button>
+      </div>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-bar" class="toast-bar"></div>
+
+  <script>
+    /* ==========================================================================
+       1. EASY MOBILE CONFIGURATION BLOCK (EDIT ONLY THIS SECTION ON GITHUB!)
+       ========================================================================== */
+    const APP_CONFIG = {
+      // Single Google Apps Script Web App URL (Handles Sheet1, Sheet2, Sheet3, Sheet4!A1)
+      APPS_SCRIPT_URL: "ENTER_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE",
+
+      // Ward WhatsApp Group Invite Link
+      WHATSAPP_LINK: "https://chat.whatsapp.com/GaitPAX7C45I6XAlY8RyQG?s=cl&p=a&iam=2",
+
+      // Fallback Map Location for Button 2 (Overridden if MAP_COORDS is inside 2/intro.json)
+      DEFAULT_MAP_LABEL: "दशरथचन्द न.पा. वडा नं. ०३ कार्यालय (दुर्गाभवानी, बैतडी)",
+      DEFAULT_MAP_COORDS: "29.559057,80.472815",
+
+      // Button 4: Loksewa Preparation GitHub Pages Links
+      // Replace "Enter github link..." with your actual "https://..." URL when ready.
+      LOKSEWA_LINKS: [
+        { name: "प्राविधिक", icon: "🛠️", url: "Enter github link for button प्राविधिक" },
+        { name: "नेपाली सेना", icon: "🪖", url: "Enter github link for button नेपाली सेना" },
+        { name: "नेपाल प्रहरी", icon: "👮", url: "Enter github link for button नेपाल प्रहरी" },
+        { name: "सशस्त्र प्रहरी", icon: "🛡️", url: "Enter github link for button सशस्त्र प्रहरी" },
+        { name: "खरिदार", icon: "📖", url: "Enter github link for button खरिदार" }
+      ]
+    };
+
+    /* ==========================================================================
+       2. STATIC DATA: HOME GRID BUTTONS (2 TO 25) & WADAPATRA (7 CATS / 76 ITEMS)
+       ========================================================================== */
+    const HOME_BUTTONS = [
+      { id: 2,  title: "हाम्रो बारेमा", icon: "🏛️", live: true,  action: "about" },
+      { id: 3,  title: "सूचना पाटी / सूचनाहरू", icon: "📢", live: true,  action: "notices" },
+      { id: 4,  title: "लोकसेवा तयारी", icon: "🎓", live: true,  action: "loksewa" },
+      { id: 5,  title: "अनलाइन निवेदन", icon: "📝", live: true,  action: "application" },
+      { id: 6,  title: "जनप्रतिनिधि तथा कर्मचारी सम्पर्क", icon: "📞", live: false },
+      { id: 7,  title: "पारदर्शिता र बजेट", icon: "📊", live: false },
+      { id: 8,  title: "आकस्मिक सेवा", icon: "🚑", live: false },
+      { id: 9,  title: "रक्त समूह", icon: "🩸", live: false },
+      { id: 10, title: "जनस्वास्थ्य", icon: "🏥", live: false },
+      { id: 11, title: "वडा सिप बैंक", icon: "🧰", live: false },
+      { id: 12, title: "युवा स्वयंसेवक समूह", icon: "🤝", live: false },
+      { id: 13, title: "कृषि तथा पशुपालन", icon: "🌾", live: false },
+      { id: 14, title: "कृषक समूहहरू", icon: "👨‍🌾", live: false },
+      { id: 15, title: "औजार बैंक", icon: "🚜", live: false },
+      { id: 16, title: "खाद्य सामग्री मूल्य", icon: "🛒", live: false },
+      { id: 17, title: "वडा द्वन्द्व समाधान समिति", icon: "⚖️", live: false },
+      { id: 18, title: "गुनासो तथा सुझाव", icon: "💬", live: true,  action: "feedback" },
+      { id: 19, title: "वडाको आम्दानी", icon: "💰", live: false },
+      { id: 20, title: "वडा नक्सा", icon: "🗺️", live: false },
+      { id: 21, title: "कक्षा ५, ८, १० का live कक्षाहरू", icon: "💻", live: false },
+      { id: 22, title: "प्रमुख धार्मिक तथा ऐतिहासिक स्थलहरू", icon: "🛕", live: false },
+      { id: 23, title: "मौलिक कला र संस्कृति", icon: "🥁", live: false },
+      { id: 24, title: "नागरिक चौतारी", icon: "🌳", live: false },
+      { id: 25, title: "वंशावली", icon: "🧬", live: false }
+    ];
+
+    const WADAPATRA_CATEGORIES = [
+      { key: "all", title: "सबै सेवा" },
+      { key: "sifaris", title: "सिफारिस तथा प्रमाणित" },
+      { key: "panjikaran", title: "पञ्जीकरण (घटना दर्ता)" },
+      { key: "bhatta", title: "सामाजिक सुरक्षा भत्ता" },
+      { key: "kar", title: "स्थानीय कर तथा व्यवसाय" },
+      { key: "yojana", title: "योजना र उपभोक्ता समिति" },
+      { key: "bipad", title: "विपद्, स्वास्थ्य र कृषि" },
+      { key: "melmilap", title: "मेलमिलाप र गुनासो" }
+    ];
+
+    const WADAPATRA_SERVICES = [
+      // सिफारिस तथा प्रमाणित (1 - 43)
+      { id: 1,  cat: "sifaris", title: "नागरिकता सिफारिस" },
+      { id: 2,  cat: "sifaris", title: "नागरिकता प्रतिलिपि सिफारिस" },
+      { id: 3,  cat: "sifaris", title: "वैवाहिक अङ्गीकृत नागरिकता सिफारिस" },
+      { id: 4,  cat: "sifaris", title: "अङ्गीकृत नागरिकता सिफारिस" },
+      { id: 5,  cat: "sifaris", title: "जीवितसँगको नाता प्रमाणित" },
+      { id: 6,  cat: "sifaris", title: "मृतकसँगको नाता प्रमाणित तथा सर्जमिन सिफारिस" },
+      { id: 7,  cat: "sifaris", title: "जीवित रहेको सिफारिस" },
+      { id: 8,  cat: "sifaris", title: "विवाह प्रमाणित" },
+      { id: 9,  cat: "sifaris", title: "अविवाहित प्रमाणित" },
+      { id: 10, cat: "sifaris", title: "जन्म मिति प्रमाणित" },
+      { id: 11, cat: "sifaris", title: "नाम, थर र जन्म मिति संशोधन सिफारिस" },
+      { id: 12, cat: "sifaris", title: "नाम, थर, जन्म मिति तथा वतन फरक परेमा सो व्यक्ति एउटै हो भन्ने सिफारिस" },
+      { id: 13, cat: "sifaris", title: "व्यक्तिगत विवरण प्रमाणित वा सिफारिस" },
+      { id: 14, cat: "sifaris", title: "स्थायी तथा अस्थायी बसोबास प्रमाणित" },
+      { id: 15, cat: "sifaris", title: "संरक्षक प्रमाणित" },
+      { id: 16, cat: "sifaris", title: "संरक्षक सिफारिस (व्यक्तिगत)" },
+      { id: 17, cat: "sifaris", title: "संरक्षक सिफारिस (संस्थागत)" },
+      { id: 18, cat: "sifaris", title: "हकवाला वा हकदार प्रमाणित" },
+      { id: 19, cat: "sifaris", title: "जग्गा नामसारी सिफारिस" },
+      { id: 20, cat: "sifaris", title: "जग्गाको हक सम्बन्धमा सिफारिस" },
+      { id: 21, cat: "sifaris", title: "चार किल्ला प्रमाणित" },
+      { id: 22, cat: "sifaris", title: "घर बाटो प्रमाणित" },
+      { id: 23, cat: "sifaris", title: "जग्गा मूल्याङ्कन प्रमाणित" },
+      { id: 24, cat: "sifaris", title: "जग्गाधनी दर्ता प्रमाणपुर्जामा घर कायम गर्ने सिफारिस" },
+      { id: 25, cat: "sifaris", title: "जग्गाधनी प्रमाणपुर्जा हराएको सिफारिस" },
+      { id: 26, cat: "sifaris", title: "कित्ताकाट सिफारिस" },
+      { id: 27, cat: "sifaris", title: "मोही लगत कट्टा सिफारिस" },
+      { id: 28, cat: "sifaris", title: "घर पाताल वा भत्के/भत्काएको प्रमाणित" },
+      { id: 29, cat: "sifaris", title: "जग्गा रेखांकन सम्बन्धी रोहवरमा बस्ने" },
+      { id: 30, cat: "sifaris", title: "बन्द घर वा कोठा खोल्न रोहवरमा बस्ने" },
+      { id: 31, cat: "sifaris", title: "धारा तथा विद्युत् मिटर जडान सिफारिस" },
+      { id: 32, cat: "sifaris", title: "आर्थिक अवस्था सम्पन्नता प्रमाणित" },
+      { id: 33, cat: "sifaris", title: "आर्थिक अवस्था विपन्नता प्रमाणित" },
+      { id: 34, cat: "sifaris", title: "आम्दानी तथा आयस्रोत प्रमाणित" },
+      { id: 35, cat: "sifaris", title: "अशक्त, असहाय तथा अनाथको पालनपोषण सिफारिस" },
+      { id: 36, cat: "sifaris", title: "अपाङ्गता परिचयपत्र सिफारिस" },
+      { id: 37, cat: "sifaris", title: "जातीय पहिचान तथा जातीय सिफारिस" },
+      { id: 38, cat: "sifaris", title: "आधारभूत विद्यालय खोल्ने सिफारिस" },
+      { id: 39, cat: "sifaris", title: "विद्यालय कक्षा थप सिफारिस" },
+      { id: 40, cat: "sifaris", title: "विद्यालय ठाउँसारी सिफारिस" },
+      { id: 41, cat: "sifaris", title: "छात्रवृत्ति सिफारिस" },
+      { id: 42, cat: "sifaris", title: "अङ्ग्रेजी भाषामा सिफारिस तथा प्रमाणित" },
+      { id: 43, cat: "sifaris", title: "प्रचलित कानून बमोजिमका अन्य सिफारिस तथा प्रमाणित" },
+
+      // पञ्जीकरण (घटना दर्ता) (44 - 49)
+      { id: 44, cat: "panjikaran", title: "जन्म दर्ता" },
+      { id: 45, cat: "panjikaran", title: "मृत्यु दर्ता" },
+      { id: 46, cat: "panjikaran", title: "विवाह दर्ता" },
+      { id: 47, cat: "panjikaran", title: "बसाइँसराइ दर्ता" },
+      { id: 48, cat: "panjikaran", title: "सम्बन्ध विच्छेद दर्ता" },
+      { id: 49, cat: "panjikaran", title: "व्यक्तिगत घटना दर्ता प्रमाणपत्रको प्रतिलिपि तथा विवरण सच्याउने सेवा" },
+
+      // सामाजिक सुरक्षा भत्ता (50 - 54)
+      { id: 50, cat: "bhatta", title: "सामाजिक सुरक्षा भत्ता नयाँ नाम दर्ता (ज्येष्ठ नागरिक, एकल महिला, अपाङ्गता र दलित बालपोषण)" },
+      { id: 51, cat: "bhatta", title: "सामाजिक सुरक्षा भत्ता वार्षिक नवीकरण (बायोमेट्रिक रुजु)" },
+      { id: 52, cat: "bhatta", title: "सामाजिक सुरक्षा भत्ता स्थानान्तरण (बसाइँसराइ भई आउँदा वा जाँदा)" },
+      { id: 53, cat: "bhatta", title: "सामाजिक सुरक्षा भत्ता बैंक खाता खोल्ने सिफारिस" },
+      { id: 54, cat: "bhatta", title: "सामाजिक सुरक्षा भत्ता लगत कट्टा (मृत्यु वा योग्यता समाप्त हुँदा)" },
+
+      // स्थानीय कर तथा व्यवसाय (55 - 64)
+      { id: 55, cat: "kar", title: "भूमिकर (मालपोत) तथा सम्पत्ति कर बुझाउने सेवा" },
+      { id: 56, cat: "kar", title: "घर जग्गा करको लेखाजोखा सिफारिस" },
+      { id: 57, cat: "kar", title: "घर बहाल करको लेखाजोखा सिफारिस" },
+      { id: 58, cat: "kar", title: "कर चुक्ता प्रमाणपत्र सिफारिस" },
+      { id: 59, cat: "kar", title: "नयाँ व्यवसाय दर्ता (पसल, फार्म वा साना उद्यम)" },
+      { id: 60, cat: "kar", title: "व्यवसाय दर्ता सिफारिस" },
+      { id: 61, cat: "kar", title: "व्यवसाय नवीकरण" },
+      { id: 62, cat: "kar", title: "व्यवसाय तथा उद्योग ठाउँसारी सिफारिस" },
+      { id: 63, cat: "kar", title: "व्यवसाय खारेजी तथा व्यापार व्यवसाय बन्द भएको सिफारिस" },
+      { id: 64, cat: "kar", title: "व्यापार व्यवसाय सञ्चालन भएको वा नभएको सिफारिस" },
+
+      // योजना र उपभोक्ता समिति (65 - 68)
+      { id: 65, cat: "yojana", title: "टोलस्तरीय विकास योजना छनोट तथा माग निवेदन दर्ता" },
+      { id: 66, cat: "yojana", title: "उपभोक्ता समिति गठन तथा अभिलेखीकरण" },
+      { id: 67, cat: "yojana", title: "योजना सम्झौता तथा बैंक खाता खोल्ने सिफारिस" },
+      { id: 68, cat: "yojana", title: "योजनाको कार्यसम्पन्न तथा अन्तिम भुक्तानी सिफारिस" },
+
+      // विपद्, स्वास्थ्य र कृषि (69 - 73)
+      { id: 69, cat: "bipad", title: "विपद् राहत तथा क्षतिपूर्ति सिफारिस (पहिरो, बाढी, आगलागी आदि)" },
+      { id: 70, cat: "bipad", title: "निःशुल्क वा सःशुल्क स्वास्थ्य उपचार सिफारिस" },
+      { id: 71, cat: "bipad", title: "विपन्न नागरिक कडा रोग औषधि उपचार सहुलियत सिफारिस (मुटु, मिर्गौला, क्यान्सर आदि)" },
+      { id: 72, cat: "bipad", title: "कृषि अनुदान, बीउबिजन तथा पशुपालन सिफारिस" },
+      { id: 73, cat: "bipad", title: "कृषि तथा पशुपालन बीमा र क्षतिपूर्ति सिफारिस" },
+
+      // मेलमिलाप र गुनासो (74 - 76)
+      { id: 74, cat: "melmilap", title: "वडा मेलमिलाप सेवा (साँधसिमाना, लेनदेन र घरायसी विवाद समाधान)" },
+      { id: 75, cat: "melmilap", title: "गुनासो दर्ता तथा सुनुवाइ सेवा" },
+      { id: 76, cat: "melmilap", title: "सूचनाको हक सम्बन्धी सेवा (सार्वजनिक कागजात तथा विवरण माग)" }
+    ];
+
+    /* ==========================================================================
+       3. APP STATE & HELPERS
+       ========================================================================== */
+    const state = {
+      screenStack: ["screen-home"],
+      wadapatraCat: "all",
+      wadapatraSearch: "",
+      homeLoopItems: ["दशरथचन्द नगरपालिका वडा नं. ०३ (दुर्गाभवानी) डिजिटल पोर्टलमा स्वागत छ।"],
+      homeLoopIndex: 0,
+      homeLoopPaused: false,
+      homeLoopTimer: null,
+      noticesCache: [],
+      feedbackType: "गुनासो",
+      lastLetterPlain: "",
+      lastSubmittedAppText: "",
+      deferredInstallPrompt: null
+    };
+
+    const NEPALI_DIGITS = ["०", "१", "२", "३", "४", "५", "६", "७", "८", "९"];
+    const NEPALI_MONTHS = [
+      "०१ - बैशाख", "०२ - जेठ", "०३ - असार", "०४ - साउन",
+      "०५ - भदौ", "०६ - असोज", "०७ - कार्तिक", "०८ - मङ्सिर",
+      "०९ - पुस", "१० - माघ", "११ - फागुन", "१२ - चैत"
+    ];
+
+    function toNepaliDigits(val) {
+      return String(val).replace(/[0-9]/g, function (d) { return NEPALI_DIGITS[Number(d)]; });
+    }
+
+    function toEnglishDigits(val) {
+      return String(val).replace(/[०-९]/g, function (d) { return String(NEPALI_DIGITS.indexOf(d)); });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function isValidHttpUrl(url) {
+      return typeof url === "string" && /^https?:\/\/.+/i.test(url.trim());
+    }
+
+    function isAppsScriptConfigured() {
+      return isValidHttpUrl(APP_CONFIG.APPS_SCRIPT_URL) && APP_CONFIG.APPS_SCRIPT_URL.indexOf("ENTER_YOUR") === -1;
+    }
+
+    function showToast(msg) {
+      var el = document.getElementById("toast-bar");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(function () {
+        el.classList.remove("show");
+      }, 2800);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          showToast(successMsg || "कपी भयो!");
+        }).catch(function () {
+          fallbackCopy(text, successMsg);
+        });
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(successMsg || "कपी भयो!");
+      } catch (e) {
+        showToast("कपी गर्न सकिएन। कृपया म्यानुअल रूपमा चयन गर्नुहोस्।");
+      }
+    }
+
+    /* ==========================================================================
+       4. NAVIGATION & HARDWARE BACK BUTTON SUPPORT
+       ========================================================================== */
+    function showScreen(screenId, pushHistory) {
+      if (typeof pushHistory === "undefined") pushHistory = true;
+      var screens = document.querySelectorAll(".screen");
+      for (var i = 0; i < screens.length; i++) {
+        screens[i].classList.remove("active");
+      }
+      var target = document.getElementById(screenId);
+      if (target) target.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "instant" });
+
+      if (pushHistory && state.screenStack[state.screenStack.length - 1] !== screenId) {
+        state.screenStack.push(screenId);
+        try {
+          history.pushState({ screenId: screenId }, "", "#" + screenId.replace("screen-", ""));
+        } catch (e) {}
+      }
+    }
+
+    function goBack() {
+      if (state.screenStack.length > 1) {
+        state.screenStack.pop();
+        var prev = state.screenStack[state.screenStack.length - 1];
+        showScreen(prev, false);
+        try {
+          if (history.state && history.state.screenId) {
+            history.back();
+          }
+        } catch (e) {}
+      } else {
+        showScreen("screen-home", false);
+      }
+    }
+
+    window.addEventListener("popstate", function () {
+      if (document.getElementById("modal-backdrop").classList.contains("open")) {
+        closeModal();
+        return;
+      }
+      if (state.screenStack.length > 1) {
+        state.screenStack.pop();
+        var prev = state.screenStack[state.screenStack.length - 1];
+        showScreen(prev, false);
+      }
+    });
+
+    /* ==========================================================================
+       5. SHARED MODAL CONTROLLER
+       ========================================================================== */
+    function openModal(title, htmlContent) {
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-content").innerHTML = htmlContent;
+      document.getElementById("modal-backdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modal-backdrop").classList.remove("open");
+    }
+
+    /* ==========================================================================
+       6. UNIVERSAL SINGLE-FILE PWA SETUP (ALL MOBILE VERSIONS)
+       ========================================================================== */
+    function initUniversalPWA() {
+      // Embed Web App Manifest dynamically inside this single index.html
+      try {
+        var baseUrl = window.location.href.split("#")[0].split("?")[0];
+        var dirUrl = baseUrl.substring(0, baseUrl.lastIndexOf("/") + 1);
+        var manifestObj = {
+          name: "आधुनिक दुर्गाभवानी - वडा नं. ०३",
+          short_name: "दुर्गाभवानी ०३",
+          description: "दशरथचन्द नगरपालिका, वडा नं. ०३ (दुर्गाभवानी), बैतडीको डिजिटल नागरिक सेवा पोर्टल",
+          start_url: baseUrl,
+          display: "standalone",
+          background_color: "#e6ebf2",
+          theme_color: "#e6ebf2",
+          orientation: "portrait",
+          icons: [
+            { src: dirUrl + "logo.jpg", sizes: "192x192", type: "image/jpeg", purpose: "any" },
+            { src: dirUrl + "logo.jpg", sizes: "512x512", type: "image/jpeg", purpose: "any" }
+          ]
+        };
+        var blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+        var manifestUrl = URL.createObjectURL(blob);
+        document.getElementById("dynamic-manifest").setAttribute("href", manifestUrl);
+      } catch (e) {}
+
+      // Capture native Android install prompt if browser supports it
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        state.deferredInstallPrompt = e;
+      });
+
+      document.getElementById("btn-install-app").addEventListener("click", function () {
+        if (state.deferredInstallPrompt) {
+          state.deferredInstallPrompt.prompt();
+          state.deferredInstallPrompt.userChoice.then(function (choice) {
+            if (choice.outcome === "accepted") {
+              showToast("एप इन्स्टल हुँदैछ!");
+            }
+            state.deferredInstallPrompt = null;
+          });
+        } else {
+          openModal(
+            "📲 होम स्क्रिनमा एप राख्ने तरिका",
+            '<div style="font-size:14.5px; line-height:1.7; color:#111827;">' +
+              '<p style="margin-top:0;">यो वेब एप हरेक पुरानो तथा नयाँ मोबाइलमा सिधै होम स्क्रिनमा राखेर एप जस्तै चलाउन सकिन्छ:</p>' +
+              '<div class="neu-inset" style="padding:11px 12px; margin-bottom:10px;">' +
+                '<strong style="color:#2563eb;">🤖 Android (Chrome / अन्य ब्राउजर):</strong><br/>' +
+                '१) माथि दायाँपट्टि रहेको <strong>तीन थोप्ला (⋮)</strong> मा थिच्नुहोस्।<br/>' +
+                '२) <strong>"Add to Home screen"</strong> वा <strong>"Install app"</strong> मा थिची Add गर्नुहोस्।' +
+              '</div>' +
+              '<div class="neu-inset" style="padding:11px 12px;">' +
+                '<strong style="color:#0891b2;">🍎 iPhone (Safari):</strong><br/>' +
+                '१) तलको <strong>Share (↑)</strong> आइकनमा थिच्नुहोस्।<br/>' +
+                '२) <strong>"Add to Home Screen"</strong> छानी Add गर्नुहोस्।' +
+              '</div>' +
+            '</div>'
+          );
+        }
+      });
+    }
+
+    /* ==========================================================================
+       7. HOME SCREEN RENDERER & LOOPING NOTICE BAR (SHEET 4 -> A1)
+       ========================================================================== */
+    function renderHomeGrid(filterQuery) {
+      var q = (filterQuery || "").trim().toLowerCase();
+      var container = document.getElementById("home-grid");
+      var btn1 = document.getElementById("home-btn-1");
+
+      // Also filter Button 1 visibility when searching
+      if (q && "१. नागरिक वडापत्र सार्वजनिक".indexOf(q) === -1) {
+        btn1.style.display = "none";
+      } else {
+        btn1.style.display = "flex";
+      }
+
+      var filtered = HOME_BUTTONS.filter(function (b) {
+        return !q || b.title.toLowerCase().indexOf(q) !== -1 || String(b.id).indexOf(q) !== -1 || toNepaliDigits(b.id).indexOf(q) !== -1;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = '<div class="neu-card state-box" style="grid-column: 1 / -1;">खोजिएको बटन भेटिएन।</div>';
+        return;
+      }
+
+      var html = "";
+      for (var i = 0; i < filtered.length; i++) {
+        var b = filtered[i];
+        html +=
+          '<button type="button" class="grid-tile ' + (b.live ? 'tile-live' : '') + '" onclick="handleHomeTileClick(' + b.id + ')">' +
+            '<span class="tile-num">' + toNepaliDigits(b.id) + '</span>' +
+            '<span class="tile-status-dot ' + (b.live ? 'dot-live' : 'dot-soon') + '" title="' + (b.live ? 'सक्रिय सेवा' : 'चाँडै आउँदैछ') + '"></span>' +
+            '<div class="tile-icon">' + b.icon + '</div>' +
+            '<div class="tile-label">' + escapeHtml(b.title) + '</div>' +
+          '</button>';
+      }
+      container.innerHTML = html;
+    }
+
+    function handleHomeTileClick(id) {
+      var btn = HOME_BUTTONS.find(function (x) { return x.id === id; });
+      if (!btn) return;
+      if (btn.action === "about") return openAbout();
+      if (btn.action === "notices") return openNotices();
+      if (btn.action === "loksewa") return openLoksewa();
+      if (btn.action === "application") return openApplication();
+      if (btn.action === "feedback") return openFeedback();
+
+      openModal(
+        btn.icon + " " + btn.title,
+        '<div style="text-align:center; padding:8px 4px;">' +
+          '<div style="font-size:34px; margin-bottom:8px;">🚧</div>' +
+          '<p style="margin:0 0 8px 0; font-weight:700; font-size:15.5px; color:#111827;">यो सेवा चाँडै अद्यावधिक हुँदैछ।</p>' +
+          '<p style="margin:0; font-size:13.5px; color:#475569;">आधुनिक दुर्गाभवानी डिजिटल पोर्टलको दोस्रो चरणमा यस खण्डका सम्पूर्ण विवरणहरू थपिनेछन्।</p>' +
+        '</div>'
+      );
+    }
+
+    function parseLoopText(raw) {
+      if (!raw || !String(raw).trim()) return [];
+      var lines = String(raw)
+        .split(/\r?\n|\|/)
+        .map(function (s) { return s.trim(); })
+        .filter(Boolean);
+      return lines;
+    }
+
+    function startHomeLoopTicker() {
+      var textEl = document.getElementById("home-notice-text");
+      if (state.homeLoopTimer) clearInterval(state.homeLoopTimer);
+
+      if (!state.homeLoopItems.length) {
+        state.homeLoopItems = ["दशरथचन्द नगरपालिका वडा नं. ०३ (दुर्गाभवानी) डिजिटल पोर्टलमा स्वागत छ।"];
+      }
+
+      state.homeLoopIndex = 0;
+      textEl.textContent = state.homeLoopItems[0];
+      textEl.classList.remove("fade-out");
+
+      if (state.homeLoopItems.length <= 1) return;
+
+      state.homeLoopTimer = setInterval(function () {
+        if (state.homeLoopPaused) return;
+        textEl.classList.add("fade-out");
+        setTimeout(function () {
+          state.homeLoopIndex = (state.homeLoopIndex + 1) % state.homeLoopItems.length;
+          textEl.textContent = state.homeLoopItems[state.homeLoopIndex];
+          textEl.classList.remove("fade-out");
+        }, 420);
+      }, 4500);
+    }
+
+    function loadHomeLoopFromSheet4() {
+      // 1. Instant local cache load for rural networks
+      try {
+        var cached = localStorage.getItem("ward03_loop_a1");
+        if (cached) {
+          var parsedCached = parseLoopText(cached);
+          if (parsedCached.length) {
+            state.homeLoopItems = parsedCached;
+            startHomeLoopTicker();
+          }
+        }
+      } catch (e) {}
+
+      // 2. Live refresh from Apps Script (Sheet4!A1)
+      if (!isAppsScriptConfigured()) return;
+
+      fetch(APP_CONFIG.APPS_SCRIPT_URL + "?action=getLoop")
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          var raw = (data && (data.loopText || data.text || data.data)) ? (data.loopText || data.text || data.data) : "";
+          var items = parseLoopText(raw);
+          if (items.length) {
+            state.homeLoopItems = items;
+            try { localStorage.setItem("ward03_loop_a1", raw); } catch (e) {}
+            startHomeLoopTicker();
+          }
+        })
+        .catch(function () {});
+    }
+
+    function initHomeNoticeBarEvents() {
+      var bar = document.getElementById("home-notice-bar");
+      bar.addEventListener("touchstart", function () { state.homeLoopPaused = true; }, { passive: true });
+      bar.addEventListener("touchend", function () { state.homeLoopPaused = false; }, { passive: true });
+      bar.addEventListener("mouseenter", function () { state.homeLoopPaused = true; });
+      bar.addEventListener("mouseleave", function () { state.homeLoopPaused = false; });
+      bar.addEventListener("click", function () {
+        var html = '<div style="display:flex; flex-direction:column; gap:10px;">';
+        for (var i = 0; i < state.homeLoopItems.length; i++) {
+          html +=
+            '<div class="neu-inset" style="padding:11px 12px; font-size:14.5px; line-height:1.6;">' +
+              '<strong style="color:#dc2626;">• </strong>' + escapeHtml(state.homeLoopItems[i]) +
+            '</div>';
+        }
+        html +=
+          '<button type="button" class="neu-btn neu-btn-primary" style="width:100%; padding:11px; margin-top:4px;" onclick="closeModal(); openNotices();">' +
+            '📢 सम्पूर्ण सूचना पाटी हेर्नुहोस्' +
+          '</button>' +
+        '</div>';
+        openModal("📢 ताजा सूचनाहरू", html);
+      });
+    }
+
+    /* ==========================================================================
+       8. BUTTON 1: NAGARIK WADAPATRA (FILTER, LIST & RAW TEXT PARSER)
+       ========================================================================== */
+    function openWadapatra() {
+      showScreen("screen-wadapatra");
+      renderWadapatraList();
+    }
+
+    function renderWadapatraList() {
+      var catObj = WADAPATRA_CATEGORIES.find(function (c) { return c.key === state.wadapatraCat; }) || WADAPATRA_CATEGORIES[0];
+      var q = state.wadapatraSearch.trim().toLowerCase();
+
+      var list = WADAPATRA_SERVICES.filter(function (s) {
+        var matchCat = state.wadapatraCat === "all" || s.cat === state.wadapatraCat;
+        var matchSearch = !q || s.title.toLowerCase().indexOf(q) !== -1 || String(s.id).indexOf(q) !== -1 || toNepaliDigits(s.id).indexOf(q) !== -1;
+        return matchCat && matchSearch;
+      });
+
+      document.getElementById("wadapatra-cat-label").textContent = catObj.title;
+      document.getElementById("wadapatra-count-label").textContent = toNepaliDigits(list.length) + " सेवा";
+
+      var container = document.getElementById("wadapatra-list");
+      if (!list.length) {
+        container.innerHTML = '<div class="neu-card state-box">कुनै सेवा फेला परेन। कृपया अर्को शब्द खोज्नुहोस्।</div>';
+        return;
+      }
+
+      var html = "";
+      for (var i = 0; i < list.length; i++) {
+        var s = list[i];
+        html +=
+          '<button type="button" class="neu-btn service-item" onclick="openWadapatraDetail(' + s.id + ')">' +
+            '<span class="service-sn">' + toNepaliDigits(s.id) + '</span>' +
+            '<span class="service-name">' + escapeHtml(s.title) + '</span>' +
+            '<span class="service-arrow">›</span>' +
+          '</button>';
+      }
+      container.innerHTML = html;
+    }
+
+    function openWadapatraFilter() {
+      var html = '<div class="cat-option-list">';
+      for (var i = 0; i < WADAPATRA_CATEGORIES.length; i++) {
+        var c = WADAPATRA_CATEGORIES[i];
+        var count = c.key === "all"
+          ? WADAPATRA_SERVICES.length
+          : WADAPATRA_SERVICES.filter(function (s) { return s.cat === c.key; }).length;
+        var isActive = state.wadapatraCat === c.key;
+
+        html +=
+          '<button type="button" class="neu-btn cat-option-btn ' + (isActive ? 'active-cat' : '') + '" onclick="selectWadapatraCategory(\'' + c.key + '\')">' +
+            '<span>' + escapeHtml(c.title) + '</span>' +
+            '<span style="font-size:12px; opacity:0.9;">(' + toNepaliDigits(count) + ')</span>' +
+          '</button>';
+      }
+      html += '</div>';
+      openModal("📂 सेवाको वर्ग छान्नुहोस्", html);
+    }
+
+    function selectWadapatraCategory(catKey) {
+      state.wadapatraCat = catKey;
+      closeModal();
+      renderWadapatraList();
+    }
+
+    function openWadapatraDetail(id) {
+      var service = WADAPATRA_SERVICES.find(function (s) { return s.id === id; });
+      var title = service ? service.title : ("सेवा नं. " + toNepaliDigits(id));
+      document.getElementById("wadapatra-detail-title").textContent = toNepaliDigits(id) + ". " + title;
+      var bodyEl = document.getElementById("wadapatra-detail-body");
+      bodyEl.innerHTML = '<div class="neu-card state-box"><div class="spinner"></div>विवरण लोड हुँदैछ...</div>';
+      showScreen("screen-wadapatra-detail");
+
+      // Fetch data/N.json as RAW PLAIN TEXT (Never strict JSON.parse!)
+      fetch("data/" + id + ".json")
+        .then(function (res) {
+          if (!res.ok) throw new Error("NOT_FOUND");
+          return res.text();
+        })
+        .then(function (rawText) {
+          if (!rawText || !rawText.trim()) throw new Error("EMPTY");
+          bodyEl.innerHTML = renderWadapatraRawText(rawText, title);
+          bindChecklistEvents();
+        })
+        .catch(function () {
+          bodyEl.innerHTML =
+            '<div class="neu-card state-box">' +
+              '<div style="font-size:34px; margin-bottom:8px;">📄</div>' +
+              '<div style="color:#111827; font-size:15.5px; margin-bottom:6px;">यस सेवाको विस्तृत विवरण चाँडै अद्यावधिक हुँदैछ।</div>' +
+              '<div style="font-size:13px;">थप जानकारीका लागि दशरथचन्द न.पा. वडा नं. ०३ कार्यालयमा सम्पर्क गर्नुहोला।</div>' +
+            '</div>';
+        });
+    }
+
+    function parseWadapatraSections(rawText) {
+      var lines = rawText.replace(/\r\n/g, "\n").split("\n");
+      var sections = {
+        title: "",
+        1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [], 8: []
+      };
+      var currentSec = 0;
+
+      for (var i = 0; i < lines.length; i++) {
+        var line = lines[i];
+        var trimmed = line.trim();
+
+        // Capture Title line
+        if (/^शीर्षक\s*[:：]/i.test(trimmed)) {
+          sections.title = trimmed.replace(/^शीर्षक\s*[:：]\s*/i, "").trim();
+          continue;
+        }
+
+        // Detect Section Headings 1 to 8 (Nepali or English digits at line start, when not inside letter body 8)
+        if (currentSec !== 8) {
+          var secMatch = trimmed.match(/^([१-८1-8])\.\s*(.+)$/);
+          if (secMatch) {
+            var numStr = toEnglishDigits(secMatch[1]);
+            var secNum = Number(numStr);
+            if (secNum >= 1 && secNum <= 8) {
+              currentSec = secNum;
+              continue;
+            }
+          }
+        }
+
+        if (currentSec > 0) {
+          sections[currentSec].push(line);
+        }
+      }
+      return sections;
+    }
+
+    function cleanBulletLines(arr) {
+      return arr
+        .map(function (l) { return l.trim(); })
+        .filter(Boolean)
+        .map(function (l) { return l.replace(/^[•\-\*▪◦]\s*/, "").trim(); })
+        .filter(Boolean);
+    }
+
+    function renderFormattedLetter(lines) {
+      // Remove dashed border lines (------)
+      var cleaned = lines.filter(function (l) {
+        return !/^\s*[-_=–—]{4,}\s*$/.test(l);
+      });
+
+      // Trim leading/trailing blank lines
+      while (cleaned.length && !cleaned[0].trim()) cleaned.shift();
+      while (cleaned.length && !cleaned[cleaned.length - 1].trim()) cleaned.pop();
+
+      state.lastLetterPlain = cleaned.join("\n");
+
+      var html = "";
+      var inSignature = false;
+      var sigLines = [];
+
+      for (var i = 0; i < cleaned.length; i++) {
+        var rawLine = cleaned[i].trim();
+        if (!rawLine) {
+          if (!inSignature) html += '<div style="height:6px;"></div>';
+          continue;
+        }
+
+        // Prevent long dot runs from breaking mobile screen width
+        var safeLine = escapeHtml(rawLine).replace(/\.{10,}/g, "..................");
+
+        if (/^निवेदक/.test(rawLine)) {
+          inSignature = true;
+        }
+
+        if (inSignature) {
+          sigLines.push(safeLine);
+        } else if (/^मिति\s*[:：]/.test(rawLine)) {
+          html += '<div class="letter-date">' + safeLine + '</div>';
+        } else if (/^विषय\s*[:：]/.test(rawLine)) {
+          html += '<div class="letter-subject">' + safeLine + '</div>';
+        } else {
+          html += '<p class="letter-para">' + safeLine + '</p>';
+        }
+      }
+
+      if (sigLines.length) {
+        html += '<div class="letter-sign">' + sigLines.join("<br />") + '</div>';
+      }
+
+      return html;
+    }
+
+    function renderWadapatraRawText(rawText, fallbackTitle) {
+      var s = parseWadapatraSections(rawText);
+      if (s.title) {
+        document.getElementById("wadapatra-detail-title").textContent = s.title;
+      }
+
+      var reqDocs = cleanBulletLines(s[1]);
+      var supDocs = cleanBulletLines(s[2]);
+      var timeText = cleanBulletLines(s[3]).join(" ") || "वडा कार्यालयको नियमानुसार";
+      var feeText = cleanBulletLines(s[4]).join(" ") || "नगरपालिकाको चालु आर्थिक ऐन बमोजिम";
+      var officerText = cleanBulletLines(s[5]).join(" ") || "वडाध्यक्ष / वडा सचिव";
+      var steps = cleanBulletLines(s[6]).map(function (l) {
+        return l.replace(/^([०-९0-9]+[\)\.]\s*)/, "").trim();
+      });
+      var notes = cleanBulletLines(s[7]);
+      var letterLines = s[8];
+
+      // Fallback if file didn't match numbered headers (renders cleanly without crash)
+      if (!reqDocs.length && !steps.length && !letterLines.length) {
+        return '<div class="neu-card detail-section"><div class="about-para" style="white-space:pre-line;">' + escapeHtml(rawText) + '</div></div>';
+      }
+
+      var html = "";
+
+      // Section 1: Required Documents (Interactive Checklist)
+      if (reqDocs.length) {
+        html +=
+          '<div class="neu-card detail-section">' +
+            '<div class="sec-head">' +
+              '<div class="sec-title">१. आवश्यक कागजात (अनिवार्य)</div>' +
+              '<span id="req-counter-pill" class="pill-tag pill-req">० / ' + toNepaliDigits(reqDocs.length) + ' तयार</span>' +
+            '</div>' +
+            '<div class="check-list" data-checklist="req">';
+        for (var i = 0; i < reqDocs.length; i++) {
+          html +=
+            '<div class="check-row" role="checkbox" aria-checked="false" tabindex="0">' +
+              '<div class="check-box-ui"></div>' +
+              '<div class="check-text">' + escapeHtml(reqDocs[i]) + '</div>' +
+            '</div>';
+        }
+        html += '</div></div>';
+      }
+
+      // Section 2: Supporting Documents (Optional Checklist)
+      if (supDocs.length) {
+        html +=
+          '<div class="neu-card detail-section">' +
+            '<div class="sec-head">' +
+              '<div class="sec-title">२. सहायक कागजातहरू</div>' +
+              '<span class="pill-tag pill-opt">अवस्था अनुसार</span>' +
+            '</div>' +
+            '<div class="check-list" data-checklist="opt">';
+        for (var j = 0; j < supDocs.length; j++) {
+          html +=
+            '<div class="check-row" role="checkbox" aria-checked="false" tabindex="0">' +
+              '<div class="check-box-ui"></div>' +
+              '<div class="check-text">' + escapeHtml(supDocs[j]) + '</div>' +
+            '</div>';
+        }
+        html += '</div></div>';
+      }
+
+      // Sections 3 & 4: Side-by-Side Time & Fee Cards
+      html +=
+        '<div class="dual-highlight">' +
+          '<div class="neu-card highlight-card">' +
+            '<div class="highlight-label">⏱️ ३. लाग्ने समय</div>' +
+            '<div class="highlight-val">' + escapeHtml(timeText) + '</div>' +
+          '</div>' +
+          '<div class="neu-card highlight-card fee-card">' +
+            '<div class="highlight-label">💰 ४. लाग्ने दस्तुर / शुल्क</div>' +
+            '<div class="highlight-val">' + escapeHtml(feeText) + '</div>' +
+          '</div>' +
+        '</div>';
+
+      // Section 5: Responsible Officer
+      html +=
+        '<div class="neu-card detail-section">' +
+          '<div class="sec-title" style="margin-bottom:6px;">👤 ५. जिम्मेवार अधिकारी</div>' +
+          '<div style="font-size:14.5px; font-weight:600; color:#111827;">' + escapeHtml(officerText) + '</div>' +
+        '</div>';
+
+      // Section 6: Step Timeline
+      if (steps.length) {
+        html +=
+          '<div class="neu-card detail-section">' +
+            '<div class="sec-title" style="margin-bottom:12px;">📋 ६. उपलब्ध गराइने प्रक्रिया</div>' +
+            '<div class="step-timeline">';
+        for (var k = 0; k < steps.length; k++) {
+          html +=
+            '<div class="step-item">' +
+              '<div class="step-circle">' + toNepaliDigits(k + 1) + '</div>' +
+              '<div class="step-body">' + escapeHtml(steps[k]) + '</div>' +
+            '</div>';
+        }
+        html += '</div></div>';
+      }
+
+      // Section 7: Remarks / Special Note
+      if (notes.length) {
+        html +=
+          '<div class="neu-card note-box">' +
+            '<div class="sec-title" style="margin-bottom:6px;">⚠️ ७. कैफियत / विशेष नोट</div>' +
+            '<div style="font-size:14.5px; line-height:1.6; color:#111827;">' +
+              notes.map(escapeHtml).join("<br />") +
+            '</div>' +
+          '</div>';
+      }
+
+      // Section 8: Official Application Letter Format + Copy & Print
+      if (letterLines.length) {
+        html +=
+          '<div class="neu-card detail-section">' +
+            '<div class="sec-title" style="margin-bottom:10px;">✉️ ८. निवेदनको ढाँचा</div>' +
+            '<div id="print-letter-area" class="letter-paper">' +
+              renderFormattedLetter(letterLines) +
+            '</div>' +
+            '<div class="letter-actions">' +
+              '<button type="button" class="neu-btn" style="color:#2563eb;" onclick="copyText(state.lastLetterPlain, \'निवेदनको ढाँचा कपी भयो!\')">📋 ढाँचा कपी</button>' +
+              '<button type="button" class="neu-btn neu-btn-primary" onclick="window.print()">🖨️ प्रिन्ट / PDF</button>' +
+            '</div>' +
+          '</div>';
+      }
+
+      return html;
+    }
+
+    function bindChecklistEvents() {
+      var rows = document.querySelectorAll("#wadapatra-detail-body .check-row");
+      for (var i = 0; i < rows.length; i++) {
+        rows[i].addEventListener("click", function () {
+          var isChecked = this.classList.toggle("checked");
+          this.setAttribute("aria-checked", isChecked ? "true" : "false");
+          this.querySelector(".check-box-ui").textContent = isChecked ? "✓" : "";
+          updateReqCounter();
+        });
+      }
+    }
+
+    function updateReqCounter() {
+      var list = document.querySelector('[data-checklist="req"]');
+      var pill = document.getElementById("req-counter-pill");
+      if (!list || !pill) return;
+      var total = list.querySelectorAll(".check-row").length;
+      var done = list.querySelectorAll(".check-row.checked").length;
+      pill.textContent = toNepaliDigits(done) + " / " + toNepaliDigits(total) + " तयार";
+      if (done === total && total > 0) {
+        pill.className = "pill-tag pill-progress";
+      } else {
+        pill.className = "pill-tag pill-req";
+      }
+    }
+
+    /* ==========================================================================
+       9. BUTTON 2: HAMRO BAREMA (2/intro.json + GOOGLE MAPS CARD)
+       ========================================================================== */
+    function openAbout() {
+      showScreen("screen-about");
+      var bodyEl = document.getElementById("about-body");
+      bodyEl.innerHTML = '<div class="neu-card state-box"><div class="spinner"></div>विवरण लोड हुँदैछ...</div>';
+
+      fetch("2/intro.json")
+        .then(function (res) {
+          if (!res.ok) throw new Error("NOT_FOUND");
+          return res.text();
+        })
+        .then(function (rawText) {
+          bodyEl.innerHTML = renderAboutRawText(rawText);
+        })
+        .catch(function () {
+          bodyEl.innerHTML =
+            '<div class="neu-card state-box" style="margin-bottom:14px;">' +
+              'हाम्रो बारेमा विवरण (2/intro.json) चाँडै अद्यावधिक हुँदैछ।' +
+            '</div>' +
+            buildMapCardHtml(APP_CONFIG.DEFAULT_MAP_LABEL, APP_CONFIG.DEFAULT_MAP_COORDS);
+        });
+    }
+
+    function renderAboutRawText(rawText) {
+      var lines = rawText.replace(/\r\n/g, "\n").split("\n");
+      var mainTitle = "";
+      var mapLabel = APP_CONFIG.DEFAULT_MAP_LABEL;
+      var mapCoords = APP_CONFIG.DEFAULT_MAP_COORDS;
+      var sections = [];
+      var currentSection = null;
+
+      for (var i = 0; i < lines.length; i++) {
+        var t = lines[i].trim();
+        if (!t) continue;
+
+        if (/^MAP_LABEL\s*[:：]/i.test(t)) {
+          mapLabel = t.replace(/^MAP_LABEL\s*[:：]\s*/i, "").trim() || mapLabel;
+          continue;
+        }
+        if (/^MAP_COORDS\s*[:：]/i.test(t)) {
+          mapCoords = t.replace(/^MAP_COORDS\s*[:：]\s*/i, "").replace(/\s+/g, "") || mapCoords;
+          continue;
+        }
+        if (/^#\s+/.test(t)) {
+          mainTitle = t.replace(/^#\s+/, "").trim();
+          continue;
+        }
+        if (/^##\s+/.test(t) || /^[१-९1-9]\.\s+/.test(t)) {
+          currentSection = {
+            title: t.replace(/^##\s+/, "").trim(),
+            items: []
+          };
+          sections.push(currentSection);
+          continue;
+        }
+
+        if (!currentSection) {
+          currentSection = { title: "", items: [] };
+          sections.push(currentSection);
+        }
+
+        if (/^[•\*\-]\s+/.test(t)) {
+          currentSection.items.push({ type: "bullet", text: t.replace(/^[•\*\-]\s+/, "").trim() });
+        } else {
+          currentSection.items.push({ type: "para", text: t });
+        }
+      }
+
+      var html = "";
+      if (mainTitle) {
+        html += '<h1 class="about-main-title">' + escapeHtml(mainTitle) + '</h1>';
+      }
+
+      for (var s = 0; s < sections.length; s++) {
+        var sec = sections[s];
+        html += '<div class="neu-card about-card">';
+        if (sec.title) {
+          html += '<h2 class="about-sub-title">' + escapeHtml(sec.title) + '</h2>';
+        }
+        var inList = false;
+        for (var k = 0; k < sec.items.length; k++) {
+          var item = sec.items[k];
+          if (item.type === "bullet") {
+            if (!inList) {
+              html += '<ul class="about-bullet-list">';
+              inList = true;
+            }
+            var colonIdx = item.text.indexOf(":");
+            if (colonIdx > 0 && colonIdx < 48) {
+              var keyPart = item.text.substring(0, colonIdx + 1);
+              var valPart = item.text.substring(colonIdx + 1);
+              html += '<li class="about-bullet-item"><span class="about-key">' + escapeHtml(keyPart) + '</span>' + escapeHtml(valPart) + '</li>';
+            } else {
+              html += '<li class="about-bullet-item">' + escapeHtml(item.text) + '</li>';
+            }
+          } else {
+            if (inList) {
+              html += '</ul>';
+              inList = false;
+            }
+            html += '<p class="about-para">' + escapeHtml(item.text) + '</p>';
+          }
+        }
+        if (inList) html += '</ul>';
+        html += '</div>';
+      }
+
+      html += buildMapCardHtml(mapLabel, mapCoords);
+      return html;
+    }
+
+    function buildMapCardHtml(label, coords) {
+      var cleanCoords = encodeURIComponent(coords || APP_CONFIG.DEFAULT_MAP_COORDS);
+      var viewUrl = "https://www.google.com/maps?q=" + cleanCoords;
+      var dirUrl = "https://www.google.com/maps/dir/?api=1&destination=" + cleanCoords;
+
+      return (
+        '<div class="neu-card map-card">' +
+          '<div class="map-card-title">📍 वडाको भौगोलिक अवस्थिति</div>' +
+          '<div class="map-card-label">' + escapeHtml(label) + '</div>' +
+          '<div class="map-btn-row">' +
+            '<a href="' + viewUrl + '" target="_blank" rel="noopener noreferrer" class="neu-btn" style="color:#2563eb;">🗺️ गुगल म्यापमा हेर्नुहोस्</a>' +
+            '<a href="' + dirUrl + '" target="_blank" rel="noopener noreferrer" class="neu-btn neu-btn-emerald">🧭 बाटो / दिशा हेर्नुहोस्</a>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    /* ==========================================================================
+       10. BUTTON 3: SUCHANA PATI / NOTICES (GOOGLE SHEET 1)
+       ========================================================================== */
+    function openNotices() {
+      showScreen("screen-notices");
+      loadNotices(false);
+    }
+
+    function loadNotices(forceRefresh) {
+      var bodyEl = document.getElementById("notices-list-body");
+
+      // Show cached notices instantly if available
+      if (!forceRefresh) {
+        try {
+          var cached = localStorage.getItem("ward03_notices_cache");
+          if (cached) {
+            var parsed = JSON.parse(cached);
+            if (Array.isArray(parsed) && parsed.length) {
+              state.noticesCache = parsed;
+              renderNoticesList(parsed);
+            }
+          }
+        } catch (e) {}
+      }
+
+      if (!isAppsScriptConfigured()) {
+        bodyEl.innerHTML =
+          '<div class="neu-card state-box">' +
+            '<div style="font-size:32px; margin-bottom:8px;">⚙️</div>' +
+            'सूचनाहरू देखाउन कृपया <strong>index.html</strong> को माथि <strong>APPS_SCRIPT_URL</strong> राख्नुहोस्।' +
+          '</div>';
+        return;
+      }
+
+      if (!state.noticesCache.length || forceRefresh) {
+        bodyEl.innerHTML = '<div class="neu-card state-box"><div class="spinner"></div>सूचनाहरू लोड हुँदैछ...</div>';
+      }
+
+      fetch(APP_CONFIG.APPS_SCRIPT_URL + "?action=getNotices")
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          var rows = (data && Array.isArray(data.notices)) ? data.notices : (Array.isArray(data) ? data : []);
+          // Normalize & reverse so newest (highest S.N.) shows first
+          var normalized = rows
+            .filter(function (r) { return r && String(r.content || r.text || "").trim(); })
+            .map(function (r, idx) {
+              var fullText = String(r.content || r.text || "").replace(/\r\n/g, "\n").trim();
+              var parts = fullText.split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
+              var title = parts.length > 0 ? parts[0] : fullText.substring(0, 70);
+              if (parts.length === 1 && title.length > 80) {
+                title = title.substring(0, 78) + "...";
+              }
+              return {
+                sn: r.sn || (idx + 1),
+                title: title,
+                fullText: fullText,
+                paragraphs: parts.length > 1 ? parts.slice(1) : [fullText],
+                date: r.date || "",
+                urgent: String(r.type || r.urgent || "").toUpperCase().indexOf("URGENT") !== -1
+              };
+            })
+            .reverse();
+
+          state.noticesCache = normalized;
+          try { localStorage.setItem("ward03_notices_cache", JSON.stringify(normalized)); } catch (e) {}
+          renderNoticesList(normalized);
+          if (forceRefresh) showToast("सूचनाहरू ताजा गरियो!");
+        })
+        .catch(function () {
+          if (!state.noticesCache.length) {
+            bodyEl.innerHTML =
+              '<div class="neu-card state-box">' +
+                'इन्टरनेट जडानमा समस्या आयो। कृपया पुन: प्रयास गर्नुहोस्।' +
+                '<div style="margin-top:12px;"><button type="button" class="neu-btn" style="padding:9px 16px; color:#2563eb;" onclick="loadNotices(true)">↻ पुन: प्रयास गर्नुहोस्</button></div>' +
+              '</div>';
+          }
+        });
+    }
+
+    function renderNoticesList(notices) {
+      var bodyEl = document.getElementById("notices-list-body");
+      if (!notices.length) {
+        bodyEl.innerHTML = '<div class="neu-card state-box">हाल कुनै नयाँ सूचना प्रकाशित गरिएको छैन।</div>';
+        return;
+      }
+
+      var html = "";
+      for (var i = 0; i < notices.length; i++) {
+        var n = notices[i];
+        var isNew = i < 2;
+        html +=
+          '<div class="neu-card notice-card-row" role="button" tabindex="0" onclick="openNoticeDetail(' + i + ')">' +
+            '<span class="service-sn">' + toNepaliDigits(n.sn) + '</span>' +
+            '<div class="notice-card-main">' +
+              '<div class="notice-meta-row">' +
+                (n.urgent ? '<span class="badge-urgent">जरुरी</span>' : '') +
+                (isNew ? '<span class="badge-new">नयाँ</span>' : '') +
+                (n.date ? '<span class="badge-date">📅 ' + escapeHtml(n.date) + '</span>' : '') +
+              '</div>' +
+              '<div class="notice-row-title">' + escapeHtml(n.title) + '</div>' +
+            '</div>' +
+            '<span class="view-pill">हेर्नुहोस्</span>' +
+          '</div>';
+      }
+      bodyEl.innerHTML = html;
+    }
+
+    function openNoticeDetail(index) {
+      var n = state.noticesCache[index];
+      if (!n) return;
+
+      var shareText = "📢 " + n.title + "\n\n" + n.fullText + "\n\n— दशरथचन्द न.पा. वडा नं. ०३ (दुर्गाभवानी)";
+      var waUrl = "https://wa.me/?text=" + encodeURIComponent(shareText);
+
+      var html =
+        '<div class="neu-card detail-section">' +
+          '<div class="notice-meta-row" style="margin-bottom:8px;">' +
+            '<span class="pill-tag pill-opt">सूचना नं. ' + toNepaliDigits(n.sn) + '</span>' +
+            (n.urgent ? '<span class="badge-urgent">जरुरी</span>' : '') +
+            (n.date ? '<span class="badge-date">📅 ' + escapeHtml(n.date) + '</span>' : '') +
+          '</div>' +
+          '<h2 class="about-sub-title" style="margin-bottom:12px;">' + escapeHtml(n.title) + '</h2>';
+
+      for (var i = 0; i < n.paragraphs.length; i++) {
+        html += '<p class="about-para">' + escapeHtml(n.paragraphs[i]) + '</p>';
+      }
+
+      html +=
+          '<div class="letter-actions" style="margin-top:14px;">' +
+            '<button type="button" class="neu-btn" style="color:#2563eb;" onclick="copyNoticeByIndex(' + index + ')">📋 सूचना कपी</button>' +
+            '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="neu-btn neu-btn-whatsapp">💬 सेयर गर्नुहोस्</a>' +
+          '</div>' +
+        '</div>';
+
+      document.getElementById("notice-detail-body").innerHTML = html;
+      showScreen("screen-notice-detail");
+    }
+
+    function copyNoticeByIndex(index) {
+      var n = state.noticesCache[index];
+      if (!n) return;
+      copyText(n.fullText, "सूचना कपी भयो!");
+    }
+
+    /* ==========================================================================
+       11. BUTTON 4: LOKSEWA TAYARI
+       ========================================================================== */
+    function openLoksewa() {
+      var container = document.getElementById("loksewa-list");
+      var html = "";
+      for (var i = 0; i < APP_CONFIG.LOKSEWA_LINKS.length; i++) {
+        var item = APP_CONFIG.LOKSEWA_LINKS[i];
+        var active = isValidHttpUrl(item.url);
+        html +=
+          '<button type="button" class="neu-btn loksewa-btn" onclick="handleLoksewaClick(' + i + ')">' +
+            '<div class="loksewa-left">' +
+              '<div class="loksewa-icon">' + item.icon + '</div>' +
+              '<div class="loksewa-name">' + escapeHtml(item.name) + '</div>' +
+            '</div>' +
+            '<span class="' + (active ? 'status-pill-live' : 'status-pill-soon') + '">' +
+              (active ? 'अभ्यास सुरु ↗' : 'चाँडै आउँदैछ') +
+            '</span>' +
+          '</button>';
+      }
+      container.innerHTML = html;
+      showScreen("screen-loksewa");
+    }
+
+    function handleLoksewaClick(index) {
+      var item = APP_CONFIG.LOKSEWA_LINKS[index];
+      if (!item) return;
+
+      if (isValidHttpUrl(item.url)) {
+        window.open(item.url.trim(), "_blank", "noopener,noreferrer");
+      } else {
+        openModal(
+          item.icon + " " + item.name,
+          '<div style="text-align:center; padding:12px 6px;">' +
+            '<div style="font-size:36px; margin-bottom:10px;">⏳</div>' +
+            '<p style="margin:0; font-size:16px; font-weight:800; color:#111827;">केही समयपछि प्रश्नहरू आउनेछन्।</p>' +
+          '</div>'
+        );
+      }
+    }
+
+    /* ==========================================================================
+       12. BUTTON 5: ONLINE APPLICATION FORM (GOOGLE SHEET 2)
+       ========================================================================== */
+    function initApplicationDateSelectors() {
+      var mSel = document.getElementById("app-month");
+      var dSel = document.getElementById("app-day");
+      mSel.innerHTML = "";
+      dSel.innerHTML = "";
+
+      for (var m = 0; m < NEPALI_MONTHS.length; m++) {
+        var optM = document.createElement("option");
+        optM.value = toNepaliDigits(m + 1 < 10 ? "0" + (m + 1) : String(m + 1));
+        optM.textContent = NEPALI_MONTHS[m];
+        mSel.appendChild(optM);
+      }
+
+      for (var d = 1; d <= 32; d++) {
+        var optD = document.createElement("option");
+        var dd = d < 10 ? "0" + d : String(d);
+        optD.value = toNepaliDigits(dd);
+        optD.textContent = toNepaliDigits(dd);
+        dSel.appendChild(optD);
+      }
+    }
+
+    function openApplication() {
+      document.getElementById("app-form-wrapper").style.display = "block";
+      document.getElementById("app-receipt-wrapper").style.display = "none";
+      showScreen("screen-application");
+    }
+
+    function resetApplicationForm() {
+      document.getElementById("online-app-form").reset();
+      document.getElementById("app-char-count").textContent = "० / ५००० अक्षर";
+      document.getElementById("app-form-wrapper").style.display = "block";
+      document.getElementById("app-receipt-wrapper").style.display = "none";
+    }
+
+    function handleApplicationSubmit(e) {
+      e.preventDefault();
+      var year = document.getElementById("app-year").value;
+      var month = document.getElementById("app-month").value;
+      var day = document.getElementById("app-day").value;
+      var addressee = document.getElementById("app-addressee").value;
+      var subject = document.getElementById("app-subject").value.trim();
+      var body = document.getElementById("app-body").value.trim();
+      var name = document.getElementById("app-name").value.trim();
+      var tole = document.getElementById("app-tole").value.trim();
+      var phoneRaw = document.getElementById("app-phone").value.trim();
+      var phoneDigits = toEnglishDigits(phoneRaw).replace(/\D/g, "");
+
+      if (!subject) return showToast("कृपया निवेदनको विषय लेख्नुहोस्।");
+      if (!body) return showToast("कृपया निवेदनको मुख्य व्यहोरा लेख्नुहोस्।");
+      if (!name) return showToast("कृपया निवेदकको नाम लेख्नुहोस्।");
+      if (!tole) return showToast("कृपया टोल / ठेगाना लेख्नुहोस्।");
+      if (phoneDigits.length !== 10) return showToast("कृपया १० अङ्कको सही फोन नम्बर लेख्नुहोस्।");
+
+      if (!isAppsScriptConfigured()) {
+        return showToast("APPS_SCRIPT_URL सेट गरिएको छैन। कृपया पहिले URL राख्नुहोस्।");
+      }
+
+      // Build unified single-cell formatted Nepali application letter
+      var fullLetter =
+        "मिति: " + year + "/" + month + "/" + day + "\n\n" +
+        "श्री " + addressee + " ज्यू,\n" +
+        "दशरथचन्द नगरपालिका, वडा नं. ०३ (दुर्गाभवानी) को कार्यालय,\n" +
+        "बैतडी, सुदूरपश्चिम प्रदेश ।\n\n" +
+        "विषय: " + subject + "\n\n" +
+        "महोदय,\n" +
+        "उपरोक्त सम्बन्धमा,\n" +
+        body + "\n\n" +
+        "निवेदक,\n" +
+        "नाम: " + name + "\n" +
+        "टोल / ठेगाना: " + tole + "\n" +
+        "सम्पर्क नं.: " + phoneDigits;
+
+      state.lastSubmittedAppText = fullLetter;
+
+      var submitBtn = document.getElementById("app-submit-btn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "⏳ पठाउँदैछ... कृपया प्रतीक्षा गर्नुहोस्";
+
+      // Use text/plain to prevent CORS preflight errors with Google Apps Script
+      fetch(APP_CONFIG.APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "submitApplication",
+          data: fullLetter,
+          phone: phoneDigits
+        })
+      })
+        .then(function (res) { return res.json(); })
+        .then(function (result) {
+          if (result && result.status === "error") throw new Error(result.message || "Error");
+          var sn = result && result.sn ? result.sn : "दर्ता";
+          var regCode = "०३-" + year + "-" + toNepaliDigits(sn);
+
+          document.getElementById("app-form-wrapper").style.display = "none";
+          var receiptEl = document.getElementById("app-receipt-wrapper");
+          receiptEl.style.display = "block";
+          receiptEl.innerHTML =
+            '<div class="receipt-icon">✅</div>' +
+            '<div class="receipt-title">तपाईंको निवेदन सफलतापूर्वक दर्ता भयो!</div>' +
+            '<div style="font-size:13.5px; color:#475569;">अनलाइन दर्ता नं.:</div>' +
+            '<div class="receipt-code">' + regCode + '</div>' +
+            '<p style="font-size:13.5px; color:#111827; margin:0 0 14px 0;">वडा कार्यालयले तपाईंको निवेदन अध्ययन गरी आवश्यकता अनुसार सम्पर्क गर्नेछ।</p>' +
+            '<div class="letter-actions">' +
+              '<button type="button" class="neu-btn" style="color:#2563eb;" onclick="copyText(state.lastSubmittedAppText, \'तपाईंको निवेदन कपी भयो!\')">📋 निवेदन कपी</button>' +
+              '<button type="button" class="neu-btn neu-btn-primary" onclick="resetApplicationForm()">📝 नयाँ निवेदन</button>' +
+            '</div>';
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        })
+        .catch(function () {
+          showToast("निवेदन पठाउन सकिएन। इन्टरनेट जाँच गरी पुन: प्रयास गर्नुहोस्।");
+        })
+        .finally(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "📨 निवेदन पठाउनुहोस्";
+        });
+    }
+
+    /* ==========================================================================
+       13. BUTTON 18: GUNASO TATHA SUJHAV (GOOGLE SHEET 3)
+       ========================================================================== */
+    function openFeedback() {
+      document.getElementById("fb-form-wrapper").style.display = "block";
+      document.getElementById("fb-receipt-wrapper").style.display = "none";
+      showScreen("screen-feedback");
+    }
+
+    function selectFeedbackType(type) {
+      state.feedbackType = type;
+      document.getElementById("fb-type-gunaso").classList.toggle("selected", type === "गुनासो");
+      document.getElementById("fb-type-sujhav").classList.toggle("selected", type === "सुझाव");
+    }
+
+    function resetFeedbackForm() {
+      document.getElementById("feedback-form").reset();
+      document.getElementById("fb-char-count").textContent = "० / ३००० अक्षर";
+      selectFeedbackType("गुनासो");
+      document.getElementById("fb-form-wrapper").style.display = "block";
+      document.getElementById("fb-receipt-wrapper").style.display = "none";
+    }
+
+    function handleFeedbackSubmit(e) {
+      e.preventDefault();
+      var message = document.getElementById("fb-message").value.trim();
+      var name = document.getElementById("fb-name").value.trim();
+      var phoneRaw = document.getElementById("fb-phone").value.trim();
+      var phoneDigits = toEnglishDigits(phoneRaw).replace(/\D/g, "");
+
+      if (!message) return showToast("कृपया आफ्नो गुनासो वा सुझाव लेख्नुहोस्।");
+      if (phoneRaw && phoneDigits.length < 7) return showToast("फोन नम्बर सही लेख्नुहोस् वा खाली छाड्नुहोस्।");
+
+      if (!isAppsScriptConfigured()) {
+        return showToast("APPS_SCRIPT_URL सेट गरिएको छैन। कृपया पहिले URL राख्नुहोस्।");
+      }
+
+      var now = new Date();
+      var dateStamp = now.getFullYear() + "-" +
+        String(now.getMonth() + 1).padStart(2, "0") + "-" +
+        String(now.getDate()).padStart(2, "0") + " " +
+        String(now.getHours()).padStart(2, "0") + ":" +
+        String(now.getMinutes()).padStart(2, "0");
+
+      // Single-cell combined record for Sheet 3 Column B
+      var fullRecord =
+        "प्रकार: " + state.feedbackType + "\n" +
+        "मिति/समय: " + dateStamp + "\n" +
+        "विवरण: " + message + "\n" +
+        "पठाउनेको नाम: " + (name || "गोप्य (Anonymous)") + "\n" +
+        "सम्पर्क नं.: " + (phoneDigits || "-");
+
+      var submitBtn = document.getElementById("fb-submit-btn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "⏳ पठाउँदैछ... कृपया प्रतीक्षा गर्नुहोस्";
+
+      fetch(APP_CONFIG.APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "submitFeedback",
+          data: fullRecord,
+          type: state.feedbackType
+        })
+      })
+        .then(function (res) { return res.json(); })
+        .then(function (result) {
+          if (result && result.status === "error") throw new Error(result.message || "Error");
+          var sn = result && result.sn ? result.sn : "दर्ता";
+          var regCode = "०३-G-" + toNepaliDigits(sn);
+
+          document.getElementById("fb-form-wrapper").style.display = "none";
+          var receiptEl = document.getElementById("fb-receipt-wrapper");
+          receiptEl.style.display = "block";
+          receiptEl.innerHTML =
+            '<div class="receipt-icon">🙏</div>' +
+            '<div class="receipt-title">तपाईंको ' + escapeHtml(state.feedbackType) + ' दर्ता भयो!</div>' +
+            '<div style="font-size:13.5px; color:#475569;">दर्ता नं.:</div>' +
+            '<div class="receipt-code">' + regCode + '</div>' +
+            '<p style="font-size:13.5px; color:#111827; margin:0 0 14px 0;">आधुनिक दुर्गाभवानी निर्माणमा तपाईंको अमूल्य सहभागिताको लागि धन्यवाद!</p>' +
+            '<button type="button" class="neu-btn neu-btn-emerald" style="width:100%; padding:12px;" onclick="resetFeedbackForm()">➕ अर्को गुनासो / सुझाव पठाउनुहोस्</button>';
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        })
+        .catch(function () {
+          showToast("पठाउन सकिएन। इन्टरनेट जाँच गरी पुन: प्रयास गर्नुहोस्।");
+        })
+        .finally(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "✅ गुनासो / सुझाव पठाउनुहोस्";
+        });
+    }
+
+    /* ==========================================================================
+       14. APP BOOTSTRAP
+       ========================================================================== */
+    document.addEventListener("DOMContentLoaded", function () {
+      // Configure WhatsApp Link
+      document.getElementById("whatsapp-btn").setAttribute("href", APP_CONFIG.WHATSAPP_LINK);
+
+      // Render Home Grid
+      renderHomeGrid("");
+
+      // Home Search Listener
+      document.getElementById("home-search-input").addEventListener("input", function (e) {
+        renderHomeGrid(e.target.value);
+      });
+
+      // Wadapatra Search Listener
+      document.getElementById("wadapatra-search").addEventListener("input", function (e) {
+        state.wadapatraSearch = e.target.value;
+        renderWadapatraList();
+      });
+
+      // Application Form Setup & Live Char Counter
+      initApplicationDateSelectors();
+      document.getElementById("app-body").addEventListener("input", function (e) {
+        document.getElementById("app-char-count").textContent = toNepaliDigits(e.target.value.length) + " / ५००० अक्षर";
+      });
+      document.getElementById("online-app-form").addEventListener("submit", handleApplicationSubmit);
+
+      // Feedback Form Setup & Live Char Counter
+      document.getElementById("fb-message").addEventListener("input", function (e) {
+        document.getElementById("fb-char-count").textContent = toNepaliDigits(e.target.value.length) + " / ३००० अक्षर";
+      });
+      document.getElementById("feedback-form").addEventListener("submit", handleFeedbackSubmit);
+
+      // Home Looping Notice Bar + Universal PWA
+      initHomeNoticeBarEvents();
+      startHomeLoopTicker();
+      loadHomeLoopFromSheet4();
+      initUniversalPWA();
+    });
+  </script>
+</body>
+</html>
